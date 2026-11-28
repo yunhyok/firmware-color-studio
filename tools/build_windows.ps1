@@ -12,7 +12,12 @@ if ($LASTEXITCODE -ne 0) { throw 'PyInstaller failed' }
 $version = & $python -c 'from firmware_color_studio import __version__; print(__version__)'
 $compiler = Get-Command ISCC.exe -ErrorAction SilentlyContinue
 if ($compiler) { $compilerPath = $compiler.Source }
-else { $compilerPath = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe' }
+else {
+    $compilerPath = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+    if (-not (Test-Path -LiteralPath $compilerPath)) {
+        $compilerPath = Join-Path $env:LOCALAPPDATA 'Programs\Inno Setup 6\ISCC.exe'
+    }
+}
 if (-not (Test-Path -LiteralPath $compilerPath)) { throw 'Install Inno Setup 6 first.' }
 & $compilerPath "/DAppVersion=$version" packaging/installer.iss
 if ($LASTEXITCODE -ne 0) { throw 'Inno Setup failed' }

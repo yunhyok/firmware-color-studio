@@ -177,7 +177,11 @@ def test_profiles_build_and_render_like_the_camera_model(mode):
 def test_recipes_are_checked_against_the_q7_pack():
     recipe = profiles.default_recipe("natural", Q7)
     assert recipe["camera_id"] == Q7 and recipe["pack_version"] == "1.01-1"
-    assert profiles.list_cameras() == {"pentax-k3iii": "PENTAX K-3 Mark III", Q7: "PENTAX Q7"}
+    assert profiles.list_cameras() == {
+        "pentax-k3iii": "PENTAX K-3 Mark III",
+        "pentax-k3ii": "PENTAX K-3 II",
+        Q7: "PENTAX Q7",
+    }
     assert set(profiles.list_modes(Q7)) == set(MODES)
     with pytest.raises(ValueError):
         profiles.default_recipe("satobi", Q7)                 # a K-3 Mark III Custom Image

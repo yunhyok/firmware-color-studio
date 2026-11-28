@@ -1,0 +1,38 @@
+{
+  "base_profile_label": "Base (기본 프로파일)",
+  "baseline_exposure_offset": 0.5,
+  "baseline_exposure_offset_note": "Matches K-3 II native DNG BaselineExposure (-33165/65536 ≈ -0.506 EV on public CC0 sample #1376) and K-3 II firmware 1.12 nominal mid-grey mapping (key_table[4]=256, factor=512 -> v=512 -> 7552/16384 in regular and Reversal Film curves).",
+  "camera_id": "pentax-k3ii",
+  "camera_model": "PENTAX K-3 II",
+  "default_profiles": {},
+  "files": {
+    "k3ii-color-tables.json": {
+      "bytes": 43105,
+      "sha256": "686d320898be33af6f9202d2e96e513a331abe67e92ad17f862991c3965a7272",
+      "source": "analysis/k3ii-color-tables.json"
+    }
+  },
+  "firmware_decoded_sha256": "1b87bf35b290e4b4e8910beb4055c34f97504b65e249ad65e5ccc0402bd14cfc",
+  "firmware_sha256": "a33485f351019960192891ef69ddc5d4904ef9e298671d9d9955679e4c901a9a",
+  "firmware_version": "1.12",
+  "mode_label_sources": {
+    "note": "Custom Image English and Korean names matching K-3 Mark III / PENTAX DSLR menu terminology for the 10 single-curve modes modelled from firmware 1.12 (Cross Processing per-channel RGB curves are excluded)."
+  },
+  "mode_labels_ko": {
+    "bleach-bypass": "블리치 바이패스",
+    "bright": "선명하게",
+    "landscape": "풍경",
+    "monochrome": "모노톤",
+    "muted": "은은하게",
+    "natural": "자연스럽게",
+    "portrait": "인물",
+    "radiant": "팝튠",
+    "reversal-film": "리버설 필름",
+    "vibrant": "강렬 색감"
+  },
+  "pack_version": "1.12-1",
+  "profile_copyright": "Derived from PENTAX K-3 II firmware 1.12 colour tables (pentax-k3ii-firmware-analysis)",
+  "profile_name_prefix": "K-3 II Firmware",
+  "source_repository": "https://github.com/yunhyok/pentax-k3ii-firmware-analysis",
+  "source_revision": "c91ec9803f28055ead3ff7b52c879cfff70ecf81"
+}

@@ -887,7 +887,7 @@ class MainWindow(QMainWindow):
 
 
 def main():
-    if len(sys.argv) > 1 and sys.argv[1] in ("verify", "export", "preview", "chart-fit"):
+    if len(sys.argv) > 1 and sys.argv[1] in ("verify", "export", "recipe", "preview", "chart-fit", "look"):
         from .cli import main as cli_main
         return cli_main()
     application = QApplication(sys.argv)

@@ -1,4 +1,4 @@
-"""Native Pentax K-3 Mark III (PEF, DNG) and Q7 (DNG) Bayer RAW input for the firmware color pipeline."""
+"""Native Pentax K-3 Mark III (PEF, DNG), K-3 II (DNG) and Q7 (DNG) Bayer RAW input for the firmware color pipeline."""
 
 from __future__ import annotations
 
@@ -16,6 +16,8 @@ import rawpy
 _CAMERAS = {
     "PENTAX K-3 Mark III": {"camera_id": "pentax-k3iii", "sensor": (6304, 4224), "bits": 14, "model_id": 0x13254,
                             "software": r"PENTAX K-3 Mark III Ver\. \d+\.\d+"},
+    "PENTAX K-3 II": {"camera_id": "pentax-k3ii", "sensor": (6080, 4032), "bits": 14, "model_id": 0x1309C,
+                      "software": r"PENTAX K-3 II Ver\. \d+\.\d+"},
     "PENTAX Q7": {"camera_id": "pentax-q7", "sensor": (4064, 3000), "bits": 12, "model_id": 0x12F7A,
                   "software": r"PENTAX Q7 +Ver \d+\.\d+"},
 }
@@ -243,6 +245,50 @@ def _q7_settings(note, fields, mode, warnings):
     return settings, toning if toning is not None and 0 <= toning <= 8 else None
 
 
+def _k3ii_settings(note, fields, mode, warnings):
+    """K-3 II maker note: per-setting tags matching ExifTool Pentax tags 0x001f..0x007f.
+
+    In Auto picture mode the firmware emits 0x001f (saturation) and 0x0020 (contrast)
+    while omitting 0x0067..0x007f (public CC0 sample #1376); missing optional tags
+    default to 0, while out-of-range explicit values warn as usual.
+    """
+    def first(tag, kinds, counts):
+        values = note.numbers(fields, tag, kinds, counts, optional=True)
+        return None if values is None else values[0]
+
+    sat = _Q7_STEPS.get(first(0x1F, (3,), (1, 2)))
+    contrast = _Q7_STEPS.get(first(0x20, (3,), (1, 2)))
+    if sat is None or contrast is None:
+        warnings.append("Custom Image settings are missing")
+        settings = None
+    else:
+        hue_raw = first(0x67, (3,), (1, 2))
+        hue = 0 if hue_raw is None else _Q7_STEPS.get(hue_raw)
+        key_raw = first(0x6C, (8,), (1, 2))
+        key = 0 if key_raw in (None, -32768) else key_raw
+        adj = first(0x6F, (1, 3), (1,))
+        if adj == 0:
+            highlight = shadow = 0
+        else:
+            hi_raw = first(0x6D, (8,), (1, 2))
+            sh_raw = first(0x6E, (8,), (1, 2))
+            highlight = 0 if hi_raw in (None, -32768) else hi_raw
+            shadow = 0 if sh_raw in (None, -32768) else sh_raw
+        if hue is None:
+            warnings.append("Custom Image settings are missing")
+            settings = None
+        elif not all(-4 <= v <= 4 for v in (key, highlight, shadow)):
+            warnings.append("Custom Image settings are outside the supported range")
+            settings = None
+        else:
+            settings = {
+                "saturation": sat, "hue": hue, "key": key,
+                "contrast": contrast, "highlight": highlight, "shadow": shadow,
+            }
+    toning = first(0x7F, (3,), (1,)) if mode in _TONING_MODES else None
+    return settings, toning if toning is not None and 0 <= toning <= 8 else None
+
+
 def _check_capture(note, fields):
     """Reject RAW captures this reader does not unpack: Pixel Shift, HDR, anything but a plain RAW."""
     # ExifTool Pentax tags 0x0008, 0x0085, 0x0243. HDR and Pixel Shift flags
@@ -275,6 +321,8 @@ def _capture_info(note, fields, camera_id="pentax-k3iii"):
     settings = toning = None
     if camera_id == "pentax-q7":
         settings, toning = _q7_settings(note, fields, mode, warnings)
+    elif camera_id == "pentax-k3ii":
+        settings, toning = _k3ii_settings(note, fields, mode, warnings)
     elif record is None:
         warnings.append("Custom Image settings are missing")
     else:

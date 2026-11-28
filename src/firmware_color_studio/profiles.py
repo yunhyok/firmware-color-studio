@@ -11,10 +11,9 @@ from typing import Callable
 
 import numpy as np
 
-from . import color_model, dcp
+from . import color_model, dcp, k3ii_engine, q7_engine
 from .engine import Engine, PACK_DIRECTORY, SLIDERS
 from .gold import gold_camera
-from . import q7_engine
 
 CAMERA_ID = "pentax-k3iii"
 CAMERA_MODEL = "PENTAX K-3 Mark III"
@@ -54,6 +53,8 @@ class _CameraPack:
 
 _PACKS = {
     CAMERA_ID: _CameraPack(PACK_DIRECTORY, {**LABELS, "gold": "Gold"}, Engine.load, {"gold": gold_camera}),
+    "pentax-k3ii": _CameraPack(k3ii_engine.PACK_DIRECTORY, {mode: LABELS[mode] for mode in k3ii_engine.MODES},
+                               k3ii_engine.K3IIEngine.load),
     "pentax-q7": _CameraPack(q7_engine.PACK_DIRECTORY, {mode: LABELS[mode] for mode in q7_engine.MODES},
                              q7_engine.Q7Engine.load),
 }
