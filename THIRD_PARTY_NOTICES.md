@@ -7,7 +7,7 @@ not affiliated with or endorsed by RICOH, PENTAX, or Adobe.
 
 The color engine, DCP builder, color model, published color tables and default
 profiles originate in Yunhyok's [PENTAX K-3 Mark III firmware research](https://github.com/yunhyok/pentax-k3iii-firmware-analysis),
-revision `496f04f669b0e470610c8a63cf432042362c97e3`, firmware 2.20.
+revision `aea2eb04fa09ddec163ba1a8850cc4e0fe7fc416`, firmware 2.20.
 Source hashes and changes are recorded in the camera pack manifest. The
 MIT license on application code does not assert ownership of RICOH's firmware
 or independently relicense manufacturer-derived numerical data. The research
@@ -20,7 +20,7 @@ camera, not a RAW/JPEG fit. Users can import their own K-3 III DNG calibration.
 The PENTAX K-3 II pack's numerical tables (`data/k3ii/k3ii-color-tables.json`) were
 read from firmware 1.12 in Yunhyok's
 [PENTAX K-3 II firmware research](https://github.com/yunhyok/pentax-k3ii-firmware-analysis),
-revision `c91ec9803f28055ead3ff7b52c879cfff70ecf81`; the same terms apply, and
+revision `0ba35b47f8ee8225a9726cc092a43531f6a3860b`; the same terms apply, and
 calibration row scales match public CC0 K-3 II DNG sample #1376. The MIT
 application code (`k3ii_engine.py` and `tools/k3ii/check_port.py`) is an independent
 clean-room implementation derived from the MIT modules of this project and the
@@ -29,7 +29,7 @@ published numeric tables.
 The PENTAX Q7 pack's numerical tables (`data/q7/q7-color-tables.json`) were read from
 firmware 1.01 in Yunhyok's
 [PENTAX Q7 firmware research](https://github.com/yunhyok/pentax-q7-firmware-analysis),
-revision `d6bd71ae7fc7bf95b4fcc4851de07217d5a13ea7`, and for this project; the same
+revision `f9adf902c4cff823c9c779bf10afca5bcd9ee0a2`, and for this project; the same
 terms apply. The manifest records the firmware and table hashes. The meaning of the K-3 II
 and Q7 maker note tags that hold a shot's settings follows the tag table of
 [ExifTool](https://exiftool.org/TagNames/Pentax.html) by Phil Harvey; no ExifTool code is included.

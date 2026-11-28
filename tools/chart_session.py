@@ -23,7 +23,11 @@ DCP_DIRECTORY = Path(sys.argv[3]) if len(sys.argv) > 3 else None
 NAMES = ["dark skin", "light skin", "blue sky", "foliage", "blue flower", "bluish green", "orange", "purplish blue",
          "moderate red", "purple", "yellow green", "orange yellow", "blue", "green", "red", "yellow", "magenta", "cyan",
          "white", "neutral 8", "neutral 6.5", "neutral 5", "neutral 3.5", "black"]
-PAIRS = {"pentax-q7": "20261122-IMGP1138.DNG", "pentax-k3iii": "20261121-IMGP9361.DNG"}
+PAIRS = {
+    "pentax-q7": "20261122-IMGP1138.DNG",
+    "pentax-k3ii": "20240524-IMGP5342.DNG",
+    "pentax-k3iii": "20261121-IMGP9361.DNG",
+}
 # The cameras' own developments of the two DNGs, one JPEG per Custom Image (in-camera RAW development).
 DEVELOPED = {"pentax-q7": [f"IMGP{n}.JPG" for n in range(1142, 1153)],
              "pentax-k3iii": [f"IMGP{n}.JPG" for n in range(9422, 9436)]}
@@ -161,6 +165,8 @@ for camera_id, name in PAIRS.items():
 
 for name in DONORS:
     path = PHOTOS / name
+    if not path.is_file():
+        continue
     with tempfile.TemporaryDirectory() as directory:
         jpeg_path = path
         source = "camera JPEG"
@@ -219,6 +225,8 @@ for camera_id, names in DEVELOPED.items():
     rows = report["developments"][camera_id] = {}
     for name in names:
         path = PHOTOS / name
+        if not path.is_file():
+            continue
         info, warnings, balance = jpeg_note(path, camera_id)
         photo = chart_input.load_chart_jpeg(path)
         try:

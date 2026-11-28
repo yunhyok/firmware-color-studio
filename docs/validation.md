@@ -122,3 +122,15 @@ The standard renderer models the exported DCP. The enhanced renderer models its 
 The v0.1.0 direct model forced the zero-input gamma to zero, invalidating its reported Gold blue-channel boundary difference of 59/255. At input zero the firmware gamma takes the first table entry. The physical blue code at that entry is 96 for sRGB and 120 for Adobe RGB. LUT sampling still contributes error near clipping and at high saturation. [Zero-input regression](../tests/test_gold.py) · [Corrected LUT analysis](lut-fidelity.md)
 
 The nominal Gold model rejects unknown runtime overrides. Its fixed state and unresolved branches are documented in [gold.md](gold.md). Full camera JPEG equivalence and every one of the `9^6` control combinations remain unverified.
+
+## Three-camera ColorChecker Classic validation in Lightroom Classic 16.0.1 (v0.5.1)
+
+In v0.5.1, one native ColorChecker Classic DNG from each supported camera (`20261121-IMGP9361.DNG` for K-3 Mark III on firmware `2.12`, `20240524-IMGP5342.DNG` for K-3 II on firmware `1.12`, and `20261122-IMGP1138.DNG` for Q7 on firmware `1.01`) was compared against the JPEG stored inside each DNG (`SubIFD1:PreviewImage`) both offline (direct firmware model and Studio's DCP renderer) and through **Adobe Photoshop Lightroom Classic 16.0.1** (`ProcessVersion = "15.4"`, `WhiteBalance = "As Shot"`, `Exposure2012 = "0.00"`, tone/detail sliders zeroed, 16-bit uncompressed sRGB TIFF at full resolution). [Machine-readable evidence](lightroom-chart-validation.json)
+
+| Camera & shot settings | Offline model ΔE00 / ΔE76 | Offline DCP ΔE00 / ΔE76 | Lightroom Firmware DCP ΔE00 / ΔE76 | Lightroom Adobe Camera / Standard ΔE00 / ΔE76 |
+|---|---:|---:|---:|---:|
+| **K-3 Mark III** (`20261121-IMGP9361.DNG`, Landscape, sat −1, con +1) | 1.06 / 1.88 | 1.24 / 2.25 | **1.74** / 3.29 (blocks 1.48) | Camera Landscape 3.38 / 6.47 · Adobe Standard 4.20 / 9.28 |
+| **K-3 II** (`20240524-IMGP5342.DNG`, fw `1.12` Natural, all 0) | 0.43 / 0.61 | 0.44 / 0.61 | **1.99** / 3.51 (blocks 2.01) | Camera Natural 1.79 / 3.19 · Legacy #1376 2.59 / 3.86 · Adobe Standard 3.12 / 6.55 |
+| **Q7** (`20261122-IMGP1138.DNG`, fw `1.01` Landscape, con +1) | 0.91 / 1.25 | 0.87 / 1.22 | **2.86** / 4.76 (lens on **2.64** / 4.40) | Adobe Standard 5.22 / 11.00 |
+
+Across all three cameras, Studio's offline DCP renderer tracks the camera's six grey patches within `0.0–0.4 L*`. In actual Lightroom Classic 16.0.1 (`PV 15.4`), Adobe applies an additional highlight shoulder compression across every profile tested (including Adobe's own `Camera Matching` and `Adobe Standard`), pulling the `white` patch down by `−3.7 to −5.9 L*` and `neutral 8` down by `−4.6 to −7.4 L*`, while mid-to-dark greys (`neutral 6.5` through `black`) stay within `0.1–1.5 L*`. Even with that Lightroom highlight roll-off, the firmware-derived DCPs stay substantially closer to the camera JPEGs than `Adobe Standard` on every body.

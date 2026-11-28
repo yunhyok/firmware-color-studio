@@ -413,8 +413,9 @@ Lightroom Classic과 Photoshop의 Camera Raw는 프로파일 폴더를 함께 �
 <h3>카메라 JPEG과 얼마나 같은가</h3>
 <div class="fig"><img src="images/validation.png" width="900"></div>
 <p>색차 ΔE76은 1 안팎이면 나란히 놓아야 겨우 구별되는 정도이고, 2~3이면 주의 깊게 보면 보이는 정도입니다.
-Q7은 0.97~1.43, K-3 Mark III는 0.20~3.19입니다. K-3 Mark III는 밝고 진한 노랑·주황에서 카메라가 조금 더 진하고 어둡게 나오는 차이가 남아 있습니다.
-한 장면, ISO 100에서 잰 값입니다.</p>
+오프라인 24패치 평균은 K-3 II(Natural) 0.61(ΔE00 0.44), Q7 0.97~1.43, K-3 Mark III 0.20~3.19입니다.
+Adobe Lightroom Classic 16.0.1 실측 24패치 평균 ΔE00은 K-3 Mark III Landscape 1.74(Adobe Camera Landscape 3.38 · Adobe Standard 4.20), K-3 II Natural 1.99(Adobe Standard 3.12), Q7 Landscape 2.86(렌즈 보정 시 2.64 · Adobe Standard 5.22)입니다.
+한 장면, ISO 100 기준이며 Lightroom은 자체 하이라이트 압축으로 가장 밝은 흰색 패치가 카메라 JPEG보다 약간 어둡게 내려갑니다.</p>
 <p class="small">분석 기록: github.com/yunhyok/pentax-k3iii-firmware-analysis · github.com/yunhyok/pentax-k3ii-firmware-analysis · github.com/yunhyok/pentax-q7-firmware-analysis</p>
 
 <!-- ================================================================== -->
@@ -422,7 +423,7 @@ Q7은 0.97~1.43, K-3 Mark III는 0.20~3.19입니다. K-3 Mark III는 밝고 진�
 <h2>12. 한계</h2>
 <ul>
 <li>프로파일이 재현하는 것은 <b>색과 명암</b>입니다. 샤프니스, 노이즈 감소, 렌즈 보정, 디지털 필터는 들어 있지 않습니다. 카메라 JPEG과 픽셀 단위로 같아지지는 않습니다.</li>
-<li>K-3 Mark III는 펌웨어 2.20, K-3 II는 펌웨어 1.12, Q7은 펌웨어 1.01의 값입니다. K-3 II는 Cross Processing 개별 RGB 곡선·Monochrome 필터·PEF 미리보기·카메라 JPEG ΔE 실측이 포함되지 않았습니다.</li>
+<li>K-3 Mark III는 펌웨어 2.20(실측 차트는 2.12 촬영분 포함), K-3 II는 펌웨어 1.12, Q7은 펌웨어 1.01의 값입니다. K-3 II는 Cross Processing 개별 RGB 곡선·Monochrome 필터·PEF 미리보기가 포함되지 않았으며, 실기 차트 ΔE는 Natural 기본값 한 장면 기준입니다.</li>
 <li>프로그램의 미리보기는 Lightroom의 계산 방식을 따라 만든 것이지만 Lightroom 그 자체는 아닙니다. 최종 색은 Lightroom에서 확인하십시오.</li>
 <li>DCP + XMP 묶음은 색을 32 × 32 × 32 표로 담으므로, 아주 진한 색이나 밝기가 포화된 부분에서 근사 오차가 있을 수 있습니다.</li>
 <li>Q7의 Reversal Film은 카메라가 화이트밸런스를 자동(AWB)으로 두어도 태양광 값으로 현상합니다. Lightroom에서 화이트밸런스를 <b>일광(Daylight)</b>으로 두면 카메라 결과에 가까워집니다.</li>
