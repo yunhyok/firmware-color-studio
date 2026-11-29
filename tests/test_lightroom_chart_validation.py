@@ -39,3 +39,22 @@ def test_lightroom_chart_validation_metrics():
     assert abs(q7_dcp - 0.866) < 0.01
     assert cases["q7-fw-landscape"]["patches_vs_camera_jpeg"]["d65"]["de00_mean"] < cases["q7-adobe-standard"]["patches_vs_camera_jpeg"]["d65"]["de00_mean"]
     assert cases["q7-fw-landscape-lens"]["patches_vs_camera_jpeg"]["d65"]["de00_mean"] < cases["q7-fw-landscape"]["patches_vs_camera_jpeg"]["d65"]["de00_mean"]
+
+
+def test_lightroom_in_camera_developments_all_23_modes():
+    data = json.loads(EVIDENCE.read_text(encoding="utf-8"))
+    incam = data["in_camera_developments"]
+    assert len(incam["developments"]) == 25
+    mm = incam["lightroom_cases"]
+    assert len(mm) == 31
+
+    for cid, case in mm.items():
+        if cid.startswith(("k3iii-dev-", "q7-dev-")):
+            assert case["enable_lens_corrections"] is False
+            lr00 = case["patches_vs_camera_jpeg"]["d65"]["de00_mean"]
+            assert lr00 < case["adobe_standard_vs_camera_jpeg_d65_de00"]
+
+    assert abs(mm["k3iii-dev-gold"]["patches_vs_camera_jpeg"]["d65"]["de00_mean"] - 1.76) < 0.05
+    assert abs(mm["k3iii-dev-bleach-bypass"]["patches_vs_camera_jpeg"]["d65"]["de00_mean"] - 1.71) < 0.05
+    assert abs(mm["q7-dev-bleach-bypass"]["patches_vs_camera_jpeg"]["d65"]["de00_mean"] - 1.96) < 0.05
+    assert abs(mm["q7-dev-reversal-daylight"]["patches_vs_camera_jpeg"]["d65"]["de00_mean"] - 3.77) < 0.05

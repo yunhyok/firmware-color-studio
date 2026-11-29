@@ -30,7 +30,7 @@ def engine():
 def test_pack_file_matches_its_manifest():
     manifest = json.loads((PACK_DIRECTORY / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["camera_id"] == Q7 and manifest["camera_model"] == "PENTAX Q7"
-    assert manifest["source_revision"] == "f9adf902c4cff823c9c779bf10afca5bcd9ee0a2"
+    assert manifest["source_revision"] == "7e6618d3c94f372b4dcd9235fe383c05f85838af"
     for name, record in manifest["files"].items():
         data = (PACK_DIRECTORY / name).read_bytes()
         assert (len(data), hashlib.sha256(data).hexdigest()) == (record["bytes"], record["sha256"])

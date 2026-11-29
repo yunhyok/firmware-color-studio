@@ -1,6 +1,7 @@
 """Exercise actual offline MCC, including coordinate and orientation contracts."""
 
 import json
+import os
 from pathlib import Path
 
 import cv2
@@ -149,9 +150,14 @@ def test_mixed_patch_interiors_are_rejected_even_when_medians_match(monkeypatch)
         chart_detect.detect_chart(qimage(pixels))
 
 
+def _chart_v020_root() -> Path:
+    custom = os.environ.get("FCS_CHART_V020_DIR")
+    return Path(custom) if custom else Path(__file__).resolve().parents[1] / ".research" / "chart-v020"
+
+
 @pytest.mark.parametrize("name", ["chart", "natural"])
 def test_local_small_still_life_chart_does_not_return_a_skewed_grid(name):
-    root = Path(__file__).resolve().parents[1] / ".research/chart-v020/lightroom/output/live"
+    root = _chart_v020_root() / "lightroom/output/live"
     path = root / name / "K3IIIhSLI0000100NR0.tif"
     if not path.is_file():
         pytest.skip("Local physical still-life photograph is not distributed")
@@ -182,7 +188,7 @@ def test_mcc_gets_bgr_and_bounded_frames_with_no_internal_enlargement(monkeypatc
 @pytest.mark.parametrize("name", ["opencv-chart.jpg", "ColorChecker100423.jpg"])
 @pytest.mark.parametrize("scale", [1, .5])
 def test_local_real_donors_match_independent_manual_patch_samples(name, scale):
-    root = Path(__file__).resolve().parents[1] / ".research" / "chart-v020"
+    root = _chart_v020_root()
     if not (root / name).is_file() or not (root / "cases.json").is_file():
         pytest.skip("Local real donor photographs are not distributed with the application")
     cases = json.loads((root / "cases.json").read_text(encoding="utf-8"))

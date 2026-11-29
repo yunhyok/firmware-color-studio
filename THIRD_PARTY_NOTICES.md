@@ -7,7 +7,7 @@ not affiliated with or endorsed by RICOH, PENTAX, or Adobe.
 
 The color engine, DCP builder, color model, published color tables and default
 profiles originate in Yunhyok's [PENTAX K-3 Mark III firmware research](https://github.com/yunhyok/pentax-k3iii-firmware-analysis),
-revision `aea2eb04fa09ddec163ba1a8850cc4e0fe7fc416`, firmware 2.20.
+revision `8ef25da51309aeb9b2ae799c8e5b9ca7ecf65b37`, firmware 2.20.
 Source hashes and changes are recorded in the camera pack manifest. The
 MIT license on application code does not assert ownership of RICOH's firmware
 or independently relicense manufacturer-derived numerical data. The research
@@ -29,7 +29,7 @@ published numeric tables.
 The PENTAX Q7 pack's numerical tables (`data/q7/q7-color-tables.json`) were read from
 firmware 1.01 in Yunhyok's
 [PENTAX Q7 firmware research](https://github.com/yunhyok/pentax-q7-firmware-analysis),
-revision `f9adf902c4cff823c9c779bf10afca5bcd9ee0a2`, and for this project; the same
+revision `7e6618d3c94f372b4dcd9235fe383c05f85838af`, and for this project; the same
 terms apply. The manifest records the firmware and table hashes. The meaning of the K-3 II
 and Q7 maker note tags that hold a shot's settings follows the tag table of
 [ExifTool](https://exiftool.org/TagNames/Pentax.html) by Phil Harvey; no ExifTool code is included.
