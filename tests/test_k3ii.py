@@ -23,7 +23,7 @@ def test_k3ii_manifest_and_source_hashes():
     assert manifest["camera_model"] == "PENTAX K-3 II"
     assert manifest["firmware_version"] == "1.12"
     assert manifest["pack_version"] == "1.12-1"
-    assert manifest["source_revision"] == "0ba35b47f8ee8225a9726cc092a43531f6a3860b"
+    assert manifest["source_revision"] == "73e46ca4a190bb3ed480633cdde7ad3f9fe648a5"
     record = manifest["files"]["k3ii-color-tables.json"]
     raw_bytes = k3ii_engine.TABLES.read_bytes()
     assert record["bytes"] == len(raw_bytes)

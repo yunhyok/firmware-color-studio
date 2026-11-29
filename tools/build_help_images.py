@@ -128,16 +128,19 @@ def workflow():
 
 
 def pipelines():
-    image, p = canvas(900, 400)
-    text_at(p, 20, 8, 600, 24, "PENTAX K-3 Mark III — 단계를 차례로 적용", 14, INK, True)
+    image, p = canvas(900, 520)
+    text_at(p, 20, 8, 700, 24, "PENTAX K-3 Mark III — 단계를 차례로 적용", 14, INK, True)
     chain(p, 40, 74, [("화이트밸런스된\n센서 RGB", GREY), ("색 행렬\n채도·모드·센서", BLUE), ("감마 곡선\n밝기·대비\n하이라이트·섀도", BLUE),
-                      ("YC 변환\n색상", BLUE), ("채도 억제\n밝기에 따라", BLUE), ("카메라 JPEG", GREEN)])
-    text_at(p, 20, 150, 600, 24, "PENTAX Q7 — 표를 미리 만들어 한 번에 찾아 씀", 14, INK, True)
-    chain(p, 182, 74, [("화이트밸런스된\n센서 RGB", GREY), ("기본 감마", BLUE), ("9 × 9 × 9 색 표\n색 행렬 + 감마\n사면체 보간", BLUE),
+                      ("YC 변환\n색상 · 조색", BLUE), ("채도 억제\n밝기에 따라", BLUE), ("카메라 JPEG", GREEN)])
+    text_at(p, 20, 138, 700, 24, "PENTAX K-3 II — 5열 감마와 Q12 YC로 같은 계열 계산", 14, INK, True)
+    chain(p, 170, 74, [("화이트밸런스된\n센서 RGB", GREY), ("색 행렬 (Q8)\n채도·모드·센서", BLUE), ("5열 감마·리버설\n밝기·대비\n하이라이트·섀도", BLUE),
+                       ("YC 변환 (Q12)\n색상 · 조색", BLUE), ("채도 억제\n밝기에 따라", BLUE), ("카메라 JPEG", GREEN)])
+    text_at(p, 20, 268, 700, 24, "PENTAX Q7 — 9 × 9 × 9 표를 미리 만들어 한 번에 찾아 씀", 14, INK, True)
+    chain(p, 300, 74, [("화이트밸런스된\n센서 RGB", GREY), ("기본 감마", BLUE), ("9 × 9 × 9 색 표\n색 행렬 + 감마\n사면체 보간", BLUE),
                        ("YC 변환\n색상 · 조색", BLUE), ("하이라이트\n채도 억제", BLUE), ("카메라 JPEG", GREEN)])
-    arrow(p, 450, 270, 450, 306)
-    box(p, 130, 308, 640, 70, "Studio는 같은 계산을 한 뒤 그 결과를 DNG 프로파일의 세 가지 표로 옮깁니다\n"
-                               "ForwardMatrix (센서 행렬) · ProfileToneCurve (톤 곡선) · ProfileLookTable (색 보정표)", AMBER)
+    arrow(p, 450, 386, 450, 422)
+    box(p, 90, 424, 720, 74, "Studio는 세 기종 모두 같은 계산을 한 뒤 Lightroom 프로파일로 옮깁니다\n"
+                              "ForwardMatrix (센서 행렬) · ProfileToneCurve (톤 곡선) · ProfileLookTable (색 보정표) · XMP 32³ 표 (Gold·조색)", AMBER)
     save(image, p, "pipelines.png")
 
 
@@ -182,26 +185,78 @@ def lightroom():
 
 
 def validation():
-    report = json.loads((ROOT / "docs" / "chart-session-validation.json").read_text(encoding="utf-8"))
-    image, p = canvas(900, 400)
-    korean = {"pentax-q7": "PENTAX Q7 — 10개 Custom Image", "pentax-k3iii": "PENTAX K-3 Mark III — 13개 Custom Image"}
-    for column, camera_id in enumerate(("pentax-q7", "pentax-k3iii")):
-        left = 20 + column * 450
-        rows = [(profiles._pack(camera_id).labels[row["custom_image"]], row["mean_delta_e76"])
-                for row in report["developments"][camera_id].values() if row.get("profile")]
-        text_at(p, left, 6, 420, 24, korean[camera_id], 14, INK, True)
-        for tick in (1, 2, 3):
-            p.setPen(QPen(QColor("#cbd2d9"), 1, Qt.PenStyle.DashLine))
-            p.drawLine(QPointF(left + 126 + tick * 62, 36), QPointF(left + 126 + tick * 62, 366))
-            text_at(p, left + 116 + tick * 62, 366, 20, 16, str(tick), 10, SOFT, align=Qt.AlignmentFlag.AlignCenter)
-        for i, (name, value) in enumerate(rows):
-            y = 40 + i * 25
-            text_at(p, left, y, 118, 20, name, 11, INK, align=Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+    report = json.loads((ROOT / "docs" / "lightroom-chart-validation.json").read_text(encoding="utf-8"))
+    incam = report["in_camera_developments"]
+    devs = incam["developments"]
+    mm = incam["lightroom_cases"]
+    k3_cases = [c for k, c in mm.items() if k.startswith("k3iii-dev-")]
+    q7_cases = [c for k, c in mm.items() if k.startswith("q7-dev-") and k != "q7-dev-reversal-daylight"]
+
+    def avg(values):
+        return sum(values) / len(values)
+
+    groups = [
+        (
+            "PENTAX K-3 Mark III (바디 현상 13종 평균 · 조색/Gold 포함)",
+            [
+                ("앱 오프라인 계산", avg([devs[c["jpeg"]]["offline_profile"]["d65"]["de00_mean"] for c in k3_cases]), GREEN[1], ""),
+                ("Lightroom 16.0.1 · 펌웨어 프로파일", avg([c["patches_vs_camera_jpeg"]["d65"]["de00_mean"] for c in k3_cases]), BLUE[1], " (범위 1.01~2.47)"),
+                ("Lightroom 16.0.1 · Adobe Standard", avg([c["adobe_standard_vs_camera_jpeg_d65_de00"] for c in k3_cases]), GREY[1], " (범위 4.21~17.39)"),
+            ],
+        ),
+        (
+            "PENTAX K-3 II (펌웨어 1.12 Natural · 24패치)",
+            [
+                ("앱 오프라인 계산", report["cameras"]["k3ii"]["offline_dcp"]["patches_vs_camera_jpeg"]["d65"]["de00_mean"], GREEN[1], ""),
+                ("Lightroom 16.0.1 · 펌웨어 Natural", report["cases"]["k3ii-fw-natural"]["patches_vs_camera_jpeg"]["d65"]["de00_mean"], BLUE[1], " (Camera Natural 1.79)"),
+                ("Lightroom 16.0.1 · Adobe Standard", report["cases"]["k3ii-adobe-standard"]["patches_vs_camera_jpeg"]["d65"]["de00_mean"], GREY[1], ""),
+            ],
+        ),
+        (
+            "PENTAX Q7 (바디 현상 10종 평균 · 조색 포함)",
+            [
+                ("앱 오프라인 계산", avg([devs[c["jpeg"]]["offline_profile"]["d65"]["de00_mean"] for c in q7_cases]), GREEN[1], ""),
+                ("Lightroom 16.0.1 · 펌웨어 프로파일", avg([c["patches_vs_camera_jpeg"]["d65"]["de00_mean"] for c in q7_cases]), BLUE[1], " (범위 1.13~3.77)"),
+                ("Lightroom 16.0.1 · Adobe Standard", avg([c["adobe_standard_vs_camera_jpeg_d65_de00"] for c in q7_cases]), GREY[1], " (범위 3.80~18.20)"),
+            ],
+        ),
+    ]
+
+    image, p = canvas(900, 450)
+    text_at(p, 20, 10, 860, 24, "세 기종 카메라 JPEG 대비 색차 비교 (ColorChecker 24패치 평균 ΔE00)", 14, INK, True)
+    # Legend row
+    legend = [(GREEN[1], "앱 오프라인 계산"), (BLUE[1], "Lightroom 16.0.1 · 펌웨어 프로파일"), (GREY[1], "Lightroom 16.0.1 · Adobe Standard")]
+    lx = 20
+    for colour, label in legend:
+        p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(QColor(colour))
+        p.drawRoundedRect(QRectF(lx, 42, 14, 12), 2, 2)
+        text_at(p, lx + 20, 38, 250, 20, label, 11, INK)
+        lx += 245 if colour != GREEN[1] else 155
+
+    x0, scale = 256.0, 44.0  # 0..10 -> 440px (256..696)
+    top_grid, bottom_grid = 68, 396
+    for tick in (0, 2, 4, 6, 8, 10):
+        gx = x0 + tick * scale
+        p.setPen(QPen(QColor("#cbd2d9"), 1, Qt.PenStyle.DashLine if tick else Qt.PenStyle.SolidLine))
+        p.drawLine(QPointF(gx, top_grid), QPointF(gx, bottom_grid))
+        text_at(p, gx - 14, bottom_grid + 4, 28, 16, str(tick), 10, SOFT, align=Qt.AlignmentFlag.AlignCenter)
+
+    y = 74
+    for title, bars in groups:
+        text_at(p, 20, y, 860, 22, title, 12, INK, True)
+        y += 24
+        for label, value, colour, suffix in bars:
+            text_at(p, 16, y, 232, 22, label, 11, INK, align=Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            w = value * scale
             p.setPen(Qt.PenStyle.NoPen)
-            p.setBrush(QColor(BLUE[1] if column == 0 else GREEN[1]))
-            p.drawRoundedRect(QRectF(left + 126, y + 3, value * 62, 14), 3, 3)
-            text_at(p, left + 132 + value * 62, y, 60, 20, f"{value:.2f}", 11, INK)
-    text_at(p, 20, 382, 860, 18, "카메라가 직접 현상한 JPEG과 같은 설정의 프로파일을 ColorChecker 24패치에서 비교한 평균 색차 (ΔE76). 작을수록 같습니다.", 11)
+            p.setBrush(QColor(colour))
+            p.drawRoundedRect(QRectF(x0, y + 4, w, 14), 3, 3)
+            text_at(p, x0 + w + 8, y, 210, 22, f"{value:.2f}{suffix}", 11, INK)
+            y += 24
+        y += 14
+
+    text_at(p, 20, 422, 860, 20, "막대가 짧을수록 카메라 JPEG 색에 가깝습니다. ΔE00이 1 안팎이면 눈으로 구별하기 어렵습니다 (ISO 100 · 주광 기준).", 11, SOFT)
     save(image, p, "validation.png")
 
 
@@ -356,7 +411,7 @@ def screenshots(application):
 
 
 def photographs(source):
-    for name in ("pentax-k3iii.jpg", "pentax-q7.jpg"):
+    for name in ("pentax-k3iii.jpg", "pentax-k3ii.jpg", "pentax-q7.jpg"):
         image = QImage(str(Path(source) / name)).scaledToWidth(440, Qt.TransformationMode.SmoothTransformation)
         assert not image.isNull() and image.save(str(OUT / name), "JPEG", 88), name
         print(name, image.width(), "x", image.height())

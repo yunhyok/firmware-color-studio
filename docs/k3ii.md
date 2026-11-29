@@ -5,7 +5,7 @@ firmware `1.12`: **Natural**, **Bright**, **Portrait**, **Landscape**,
 **Vibrant**, **Radiant**, **Muted**, **Bleach Bypass**, **Reversal Film**, and
 **Monochrome**. Its numerical data (`data/k3ii/k3ii-color-tables.json`) comes
 from `pentax-k3ii-firmware-analysis` at revision
-`0ba35b47f8ee8225a9726cc092a43531f6a3860b`.
+`73e46ca4a190bb3ed480633cdde7ad3f9fe648a5`.
 
 The exported DCP carries `UniqueCameraModel = "PENTAX K-3 II"`, so Adobe
 Lightroom shows it only when editing a K-3 II RAW file.

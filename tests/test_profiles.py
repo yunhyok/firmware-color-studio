@@ -15,7 +15,7 @@ from firmware_color_studio.engine import PACK_DIRECTORY, SLIDERS
 @pytest.mark.parametrize("mode", list(profiles.LABELS))
 def test_defaults_match_the_camera_pack_and_can_be_regenerated(mode):
     manifest = json.loads((PACK_DIRECTORY / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["source_revision"] == "8ef25da51309aeb9b2ae799c8e5b9ca7ecf65b37"
+    assert manifest["source_revision"] == "249f00517c473a340b99eab3e63f44dce9e77a83"
     assert manifest["pack_version"] == profiles.PACK_VERSION
     recipe = profiles.default_recipe(mode)
     packed, report = profiles.build_profile(recipe)

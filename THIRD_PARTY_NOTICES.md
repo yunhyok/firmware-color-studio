@@ -7,7 +7,7 @@ not affiliated with or endorsed by RICOH, PENTAX, or Adobe.
 
 The color engine, DCP builder, color model, published color tables and default
 profiles originate in Yunhyok's [PENTAX K-3 Mark III firmware research](https://github.com/yunhyok/pentax-k3iii-firmware-analysis),
-revision `8ef25da51309aeb9b2ae799c8e5b9ca7ecf65b37`, firmware 2.20.
+revision `249f00517c473a340b99eab3e63f44dce9e77a83`, firmware 2.20.
 Source hashes and changes are recorded in the camera pack manifest. The
 MIT license on application code does not assert ownership of RICOH's firmware
 or independently relicense manufacturer-derived numerical data. The research
@@ -20,7 +20,7 @@ camera, not a RAW/JPEG fit. Users can import their own K-3 III DNG calibration.
 The PENTAX K-3 II pack's numerical tables (`data/k3ii/k3ii-color-tables.json`) were
 read from firmware 1.12 in Yunhyok's
 [PENTAX K-3 II firmware research](https://github.com/yunhyok/pentax-k3ii-firmware-analysis),
-revision `0ba35b47f8ee8225a9726cc092a43531f6a3860b`; the same terms apply, and
+revision `73e46ca4a190bb3ed480633cdde7ad3f9fe648a5`; the same terms apply, and
 calibration row scales match public CC0 K-3 II DNG sample #1376. The MIT
 application code (`k3ii_engine.py` and `tools/k3ii/check_port.py`) is an independent
 clean-room implementation derived from the MIT modules of this project and the
@@ -29,7 +29,7 @@ published numeric tables.
 The PENTAX Q7 pack's numerical tables (`data/q7/q7-color-tables.json`) were read from
 firmware 1.01 in Yunhyok's
 [PENTAX Q7 firmware research](https://github.com/yunhyok/pentax-q7-firmware-analysis),
-revision `7e6618d3c94f372b4dcd9235fe383c05f85838af`, and for this project; the same
+revision `0a69fe6086614c897b9e46f63843977fcd920720`, and for this project; the same
 terms apply. The manifest records the firmware and table hashes. The meaning of the K-3 II
 and Q7 maker note tags that hold a shot's settings follows the tag table of
 [ExifTool](https://exiftool.org/TagNames/Pentax.html) by Phil Harvey; no ExifTool code is included.
@@ -104,11 +104,13 @@ original DNG bytes.
 
 ## Photographs in the user guide
 
-The built-in guide (`resources/help`) shows two camera photographs from
+The built-in guide (`resources/help`) shows three camera photographs from
 Wikimedia Commons, reduced in size and otherwise unchanged:
 
 - PENTAX K-3 Mark III: © Jörgens.Mi / Wikipedia, CC BY-SA 3.0.
   [File:Pentax K3III jm136770 ji.jpg](https://commons.wikimedia.org/wiki/File:Pentax_K3III_jm136770_ji.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- PENTAX K-3 II: © Jörgens.Mi / Wikipedia, CC BY-SA 3.0.
+  [File:Pentax K3-II jm37903.jpg](https://commons.wikimedia.org/wiki/File:Pentax_K3-II_jm37903.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 - PENTAX Q7: Tomidaooooooo, CC BY 4.0.
   [File:Pentax Q7 jp475.png](https://commons.wikimedia.org/wiki/File:Pentax_Q7_jp475.png) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
