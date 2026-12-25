@@ -57,7 +57,9 @@ def _base_dcp(pack, recipe: dict, camera: color_model.CameraColour) -> tuple[byt
     # Adobe's intermediate RGB coordinates carry CC0 output here. Its [0,1]
     # clip then matches the firmware's pre-gamma clip; the paired XMP restores
     # their colour-space meaning. This base must never be reused across CC0s.
-    forward = color_model.PROPHOTO_TO_PCS @ camera.matrix
+    # The Q7 looks its table up with camera RGB and never clips the matrix output,
+    # so its base carries camera RGB and the XMP holds the whole table.
+    forward = color_model.PROPHOTO_TO_PCS @ (camera.matrix if camera.table is None else np.eye(3))
     base_digest = sha256(np.asarray([*matrices, forward], dtype="<f8").tobytes()).hexdigest()[:12]
     prefix = pack.manifest["profile_name_prefix"]
     name = f'{prefix} {pack.manifest.get("base_profile_label", "Base")} 2 {recipe["pack_version"]} {base_digest}'
@@ -312,7 +314,8 @@ def build_enhanced(recipe: dict) -> EnhancedBundle:
         "baseline_exposure_offset": profiles.baseline_exposure_offset(recipe["camera_id"]),
         "lut_grid": [GRID_SIZE] * 3,
         "lut_domain": "ProPhoto RGB primaries, sRGB transfer",
-        "base_transform": "firmware CC0 in intermediate ProPhoto coordinates; paired XMP required",
+        "base_transform": ("firmware CC0" if camera.table is None else "camera RGB")
+                          + " in intermediate ProPhoto coordinates; paired XMP required",
         "base_format_version": 2,
         "format_version": _FORMAT_VERSION,
         "lut_bits": 16,

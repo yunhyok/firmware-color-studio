@@ -162,6 +162,23 @@ def test_gold_and_toning_select_enhanced(application):
         window.close()
 
 
+def test_cross_processing_preset_selects_enhanced_and_locks_the_settings(application):
+    window = MainWindow()
+    try:
+        window._set_recipe(default_recipe("cross-processing-2"))
+        assert window.output_format.currentData() == "xmp"
+        assert not window.output_format.model().item(0).isEnabled()
+        assert not any(widget.isEnabled() for pair in window.controls.values() for widget in pair)
+        assert not window.tone.isEnabled()
+        assert window.controls["key"][0].value() == 4          # the preset's own value is shown
+        window._set_recipe(default_recipe("cross-processing-2", "pentax-k3ii"))
+        assert (window.tone.currentIndex(), window.recipe["toning"]) == (4, 0)     # the K-3 II preset's red, shown only
+        window.space.setCurrentIndex(1)                         # another control must not copy it into the recipe
+        assert (window.recipe["color_space"], window.recipe["toning"], window.last_error) == ("adobergb", 0, "")
+    finally:
+        window.close()
+
+
 def test_gold_reference_renders():
     result, report = render_recipe(np.full((2, 3, 3), .2), default_recipe("gold"), -.5)
     assert result.shape == (2, 3, 3)

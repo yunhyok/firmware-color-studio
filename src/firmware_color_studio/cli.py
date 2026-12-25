@@ -10,8 +10,8 @@ import sys
 import numpy as np
 
 from . import __version__
-from .profiles import (CAMERA_ID, build_profile, default_recipe, list_cameras, list_modes, load_recipe, preview_inputs,
-                       render_dcp)
+from .profiles import (CAMERA_ID, build_profile, default_recipe, list_cameras, list_modes, load_recipe, needs_enhanced,
+                       preview_inputs, render_dcp)
 
 
 DEMO_RAW = Path(__file__).parent / "data" / "demo" / "color-cube.dng"
@@ -27,32 +27,26 @@ def verify() -> dict:
         raise ValueError("bundled color cube RAW does not match the published source checksum")
     frame = load_raw(DEMO_RAW)
     rgb = resize_rgb(frame.rgb, 64)
-    modes = {}
+    cameras = {}
     comparison = {}
-    for mode in list_modes():
-        if mode == "gold":
-            from .enhanced import build_enhanced, render_enhanced
-            bundle = build_enhanced(default_recipe(mode))
-            preview = render_enhanced(rgb, bundle, frame.baseline_exposure)
-            data = bundle.xmp
-        else:
-            data, _ = build_profile(default_recipe(mode))
-            preview = render_dcp(rgb, data, frame.baseline_exposure)
-        if preview.shape != rgb.shape or not np.isfinite(preview).all() or preview.min() < 0 or preview.max() > 1:
-            raise ValueError(f"invalid {mode} rendering")
-        modes[mode] = {"sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data), "render_ok": True}
-        if mode in ("natural", "bright"):
-            comparison[mode] = preview
-    cameras = {}                                 # the other camera packs: the report keeps "modes" for the K-3 Mark III
-    for camera_id in list(list_cameras())[1:]:
+    for camera_id in list_cameras():
         cameras[camera_id] = {}
-        for mode in list_modes(camera_id):
-            data, _ = build_profile(default_recipe(mode, camera_id))
-            converted, baseline = preview_inputs(rgb, frame.baseline_exposure, camera_id)
-            preview = render_dcp(converted, data, baseline)
+        converted, baseline = preview_inputs(rgb, frame.baseline_exposure, camera_id)
+        for mode, info in list_modes(camera_id).items():
+            recipe = default_recipe(mode, camera_id)
+            if info["plain_dcp"]:
+                data, _ = build_profile(recipe)
+                preview = render_dcp(converted, data, baseline)
+            else:                                # Gold and Cross Processing exist only as DCP + XMP
+                from .enhanced import build_enhanced, render_enhanced
+                bundle = build_enhanced(recipe)
+                data, preview = bundle.xmp, render_enhanced(converted, bundle, baseline)
             if preview.shape != rgb.shape or not np.isfinite(preview).all() or preview.min() < 0 or preview.max() > 1:
                 raise ValueError(f"invalid {camera_id} {mode} rendering")
             cameras[camera_id][mode] = {"sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data), "render_ok": True}
+            if camera_id == CAMERA_ID and mode in ("natural", "bright"):
+                comparison[mode] = preview
+    modes = cameras.pop(CAMERA_ID)               # the report keeps "modes" for the K-3 Mark III
     maximum_difference = float(np.max(np.abs(comparison["natural"] - comparison["bright"])))
     if maximum_difference <= 1 / 255:
         raise ValueError("bundled color cube renderings do not distinguish Natural and Bright")
@@ -173,7 +167,7 @@ def main():
             source = frame.metadata["camera_id"]
             recipe = load_recipe(args.recipe) if args.recipe else default_recipe(args.mode, args.camera or source)
             rgb, baseline = preview_inputs(resize_rgb(frame.rgb, args.size), frame.baseline_exposure, recipe["camera_id"], source)
-            if recipe["toning"] or recipe["mode"] == "gold":
+            if needs_enhanced(recipe):
                 from .enhanced import build_enhanced, render_enhanced
                 pixels = render_enhanced(rgb, build_enhanced(recipe), baseline)
             else:

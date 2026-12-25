@@ -1,0 +1,632 @@
+{
+ "pentax-k3ii": {
+  "cases": [
+   {
+    "cc0": [
+     376,
+     -118,
+     -2,
+     -83,
+     413,
+     -74,
+     -33,
+     -105,
+     394
+    ],
+    "chroma_offset": [
+     8.0,
+     -16.0
+    ],
+    "curves_u16_sha256": "115f13c64da5b4476d0f2bfafd385111a936378d2936328f006d07266877a185",
+    "preset": 1,
+    "space": "srgb",
+    "toning_words": [
+     128,
+     -256,
+     0,
+     0
+    ],
+    "yc": [
+     76.5,
+     150.1875,
+     29.3125,
+     -43.1875,
+     -84.8125,
+     128.0,
+     128.0,
+     -107.1875,
+     -20.8125
+    ]
+   },
+   {
+    "cc0": [
+     246,
+     32,
+     -22,
+     -83,
+     413,
+     -74,
+     -35,
+     -83,
+     374
+    ],
+    "chroma_offset": [
+     6.4375,
+     -11.4375
+    ],
+    "curves_u16_sha256": "115f13c64da5b4476d0f2bfafd385111a936378d2936328f006d07266877a185",
+    "preset": 1,
+    "space": "adobergb",
+    "toning_words": [
+     103,
+     -183,
+     0,
+     0
+    ],
+    "yc": [
+     76.5,
+     150.1875,
+     29.3125,
+     -43.1875,
+     -84.8125,
+     128.0,
+     128.0,
+     -107.1875,
+     -20.8125
+    ]
+   },
+   {
+    "cc0": [
+     275,
+     -19,
+     0,
+     -38,
+     344,
+     -50,
+     -4,
+     -8,
+     268
+    ],
+    "chroma_offset": [
+     -8.0,
+     16.0
+    ],
+    "curves_u16_sha256": "5c4182523f4a867cdf5a735dbafe6056b21d65b17516d06735df7f855b42c2d4",
+    "preset": 2,
+    "space": "srgb",
+    "toning_words": [
+     -128,
+     256,
+     0,
+     0
+    ],
+    "yc": [
+     76.5,
+     150.1875,
+     29.3125,
+     -43.1875,
+     -84.8125,
+     128.0,
+     128.0,
+     -107.1875,
+     -20.8125
+    ]
+   },
+   {
+    "cc0": [
+     187,
+     84,
+     -15,
+     -38,
+     344,
+     -50,
+     -5,
+     5,
+     256
+    ],
+    "chroma_offset": [
+     -6.375,
+     11.5
+    ],
+    "curves_u16_sha256": "5c4182523f4a867cdf5a735dbafe6056b21d65b17516d06735df7f855b42c2d4",
+    "preset": 2,
+    "space": "adobergb",
+    "toning_words": [
+     -102,
+     184,
+     0,
+     0
+    ],
+    "yc": [
+     76.5,
+     150.1875,
+     29.3125,
+     -43.1875,
+     -84.8125,
+     128.0,
+     128.0,
+     -107.1875,
+     -20.8125
+    ]
+   },
+   {
+    "cc0": [
+     297,
+     -40,
+     -1,
+     -47,
+     358,
+     -55,
+     -10,
+     -30,
+     296
+    ],
+    "chroma_offset": [
+     -16.0,
+     0.0
+    ],
+    "curves_u16_sha256": "2d5c65a740a58e946e10d2da5dea58132aec1ea86ec785380d0798c2097d6133",
+    "preset": 3,
+    "space": "srgb",
+    "toning_words": [
+     -256,
+     0,
+     0,
+     0
+    ],
+    "yc": [
+     76.5,
+     150.1875,
+     29.3125,
+     -43.1875,
+     -84.8125,
+     128.0,
+     128.0,
+     -107.1875,
+     -20.8125
+    ]
+   },
+   {
+    "cc0": [
+     199,
+     73,
+     -16,
+     -47,
+     358,
+     -55,
+     -11,
+     -14,
+     281
+    ],
+    "chroma_offset": [
+     -15.5,
+     0.6875
+    ],
+    "curves_u16_sha256": "2d5c65a740a58e946e10d2da5dea58132aec1ea86ec785380d0798c2097d6133",
+    "preset": 3,
+    "space": "adobergb",
+    "toning_words": [
+     -248,
+     11,
+     0,
+     0
+    ],
+    "yc": [
+     76.5,
+     150.1875,
+     29.3125,
+     -43.1875,
+     -84.8125,
+     128.0,
+     128.0,
+     -107.1875,
+     -20.8125
+    ]
+   }
+  ],
+  "firmware": {
+   "decoded_sha256": "1b87bf35b290e4b4e8910beb4055c34f97504b65e249ad65e5ccc0402bd14cfc",
+   "version": "1.12"
+  },
+  "harness": "k3ii_tuning_emulator.py",
+  "scope": "preset selection, then the still path's descriptor choice, colour matrix, toning and channel curve routines on synthetic objects; YC and toning in the model's units (firmware / 16)"
+ },
+ "pentax-k3iii": {
+  "cases": [
+   {
+    "cc0": [
+     352,
+     -127,
+     31,
+     -71,
+     375,
+     -48,
+     -22,
+     -126,
+     404
+    ],
+    "chroma_offset": [
+     0.0,
+     0.0
+    ],
+    "curves_u16_sha256": "8476f98467f9695af16828b96e7a6ed665d329eb9e3e66572f967b2f9f2f1271",
+    "preset": 1,
+    "space": "srgb",
+    "yc": [
+     77.0,
+     150.0,
+     29.0,
+     -43.0,
+     -85.0,
+     128.0,
+     128.0,
+     -107.0,
+     -21.0
+    ]
+   },
+   {
+    "cc0": [
+     232,
+     16,
+     8,
+     -71,
+     375,
+     -48,
+     -24,
+     -105,
+     385
+    ],
+    "chroma_offset": [
+     0.0,
+     0.0
+    ],
+    "curves_u16_sha256": "34fb0b50292633bcbe8d11bcbc7b100e65edba5abafafcae12c794c59d402469",
+    "preset": 1,
+    "space": "adobergb",
+    "yc": [
+     77.0,
+     150.0,
+     29.0,
+     -43.0,
+     -85.0,
+     128.0,
+     128.0,
+     -107.0,
+     -21.0
+    ]
+   },
+   {
+    "cc0": [
+     259,
+     -33,
+     30,
+     -30,
+     310,
+     -24,
+     2,
+     -31,
+     285
+    ],
+    "chroma_offset": [
+     0.0,
+     0.0
+    ],
+    "curves_u16_sha256": "b2c7360d5e9e5317f6c4cde0682686b6230832d5d13207095f6634d7ba1c413e",
+    "preset": 2,
+    "space": "srgb",
+    "yc": [
+     77.0,
+     150.0,
+     29.0,
+     -43.0,
+     -85.0,
+     128.0,
+     128.0,
+     -107.0,
+     -21.0
+    ]
+   },
+   {
+    "cc0": [
+     178,
+     64,
+     14,
+     -30,
+     310,
+     -24,
+     1,
+     -17,
+     272
+    ],
+    "chroma_offset": [
+     0.0,
+     0.0
+    ],
+    "curves_u16_sha256": "02edbbc627e1af559f2fb23510fe463c60f7d1b0274f7acd3d468168b6776285",
+    "preset": 2,
+    "space": "adobergb",
+    "yc": [
+     77.0,
+     150.0,
+     29.0,
+     -43.0,
+     -85.0,
+     128.0,
+     128.0,
+     -107.0,
+     -21.0
+    ]
+   },
+   {
+    "cc0": [
+     280,
+     -54,
+     30,
+     -38,
+     323,
+     -29,
+     -1,
+     -53,
+     310
+    ],
+    "chroma_offset": [
+     0.0,
+     0.0
+    ],
+    "curves_u16_sha256": "071d23d6b69e23de793b611757a5324020077c3e2e931fd62836de29b9faeacf",
+    "preset": 3,
+    "space": "srgb",
+    "yc": [
+     77.0,
+     150.0,
+     29.0,
+     -43.0,
+     -85.0,
+     128.0,
+     128.0,
+     -107.0,
+     -21.0
+    ]
+   },
+   {
+    "cc0": [
+     190,
+     53,
+     13,
+     -38,
+     323,
+     -29,
+     -3,
+     -37,
+     296
+    ],
+    "chroma_offset": [
+     0.0,
+     0.0
+    ],
+    "curves_u16_sha256": "ed9029c5daf86e3fe64668358f3ea8c2769e9aecd1b7d23e825746d0cc3af4f0",
+    "preset": 3,
+    "space": "adobergb",
+    "yc": [
+     77.0,
+     150.0,
+     29.0,
+     -43.0,
+     -85.0,
+     128.0,
+     128.0,
+     -107.0,
+     -21.0
+    ]
+   }
+  ],
+  "firmware": {
+   "rtos_sha256": "342d2f35405e8daf1797dfe431d2e4aa70f4b52a2c242a29df48206672f1dfb4",
+   "version": "2.20"
+  },
+  "harness": "k3iii_tuning_emulator.py",
+  "scope": "whole still tuning routine (Make) with the preset selected in the shooting information; final hardware gamma tables of R, G and B"
+ },
+ "pentax-q7": {
+  "cases": [
+   {
+    "cc0": [
+     337,
+     -91,
+     10,
+     -113,
+     413,
+     -44,
+     -38,
+     -141,
+     435
+    ],
+    "chroma_offset": [
+     0.0,
+     0.0
+    ],
+    "curves_u16_sha256": "17d3aa8c878a6fd2cd8e0b01db726897226f9ff80ab3134bebd1a9d0d5b9a282",
+    "preset": 1,
+    "space": "srgb",
+    "table_u16_sha256": "54b4c634c90f4dade616d3d40918e20e86ddb31137030475e73aaa5ac511ef22",
+    "yc": [
+     77.0,
+     150.0,
+     29.0,
+     -43.0,
+     -85.0,
+     128.0,
+     128.0,
+     -107.0,
+     -21.0
+    ]
+   },
+   {
+    "cc0": [
+     337,
+     -91,
+     10,
+     -113,
+     413,
+     -44,
+     -38,
+     -141,
+     435
+    ],
+    "chroma_offset": [
+     0.0,
+     0.0
+    ],
+    "curves_u16_sha256": "17d3aa8c878a6fd2cd8e0b01db726897226f9ff80ab3134bebd1a9d0d5b9a282",
+    "preset": 1,
+    "space": "adobergb",
+    "table_u16_sha256": "54b4c634c90f4dade616d3d40918e20e86ddb31137030475e73aaa5ac511ef22",
+    "yc": [
+     55.0,
+     173.0,
+     28.0,
+     -31.0,
+     -92.0,
+     123.0,
+     92.0,
+     -71.0,
+     -20.0
+    ]
+   },
+   {
+    "cc0": [
+     337,
+     -91,
+     10,
+     -113,
+     413,
+     -44,
+     -38,
+     -141,
+     435
+    ],
+    "chroma_offset": [
+     0.0,
+     0.0
+    ],
+    "curves_u16_sha256": "86590888e91ccbf99c0ad3dfaf92fc271d3ae4b845ed5246dd134e5dccbeb305",
+    "preset": 2,
+    "space": "srgb",
+    "table_u16_sha256": "0485bd7886a957d0a34c3494a751ba4747ebb9c2c1fa194c8b54fe01c8f0e706",
+    "yc": [
+     77.0,
+     150.0,
+     29.0,
+     -43.0,
+     -85.0,
+     128.0,
+     128.0,
+     -107.0,
+     -21.0
+    ]
+   },
+   {
+    "cc0": [
+     337,
+     -91,
+     10,
+     -113,
+     413,
+     -44,
+     -38,
+     -141,
+     435
+    ],
+    "chroma_offset": [
+     0.0,
+     0.0
+    ],
+    "curves_u16_sha256": "86590888e91ccbf99c0ad3dfaf92fc271d3ae4b845ed5246dd134e5dccbeb305",
+    "preset": 2,
+    "space": "adobergb",
+    "table_u16_sha256": "0485bd7886a957d0a34c3494a751ba4747ebb9c2c1fa194c8b54fe01c8f0e706",
+    "yc": [
+     55.0,
+     173.0,
+     28.0,
+     -31.0,
+     -92.0,
+     123.0,
+     92.0,
+     -71.0,
+     -20.0
+    ]
+   },
+   {
+    "cc0": [
+     337,
+     -91,
+     10,
+     -113,
+     413,
+     -44,
+     -38,
+     -141,
+     435
+    ],
+    "chroma_offset": [
+     0.0,
+     0.0
+    ],
+    "curves_u16_sha256": "33f75bf13fb1f1a996f487ce6075b67c20f4c846567f84d97a7c44e03cf50b54",
+    "preset": 3,
+    "space": "srgb",
+    "table_u16_sha256": "a09fa3558f7582f07fcd526e206d5964fc6961997291ed14af4311bf1e92924e",
+    "yc": [
+     77.0,
+     150.0,
+     29.0,
+     -43.0,
+     -85.0,
+     128.0,
+     128.0,
+     -107.0,
+     -21.0
+    ]
+   },
+   {
+    "cc0": [
+     337,
+     -91,
+     10,
+     -113,
+     413,
+     -44,
+     -38,
+     -141,
+     435
+    ],
+    "chroma_offset": [
+     0.0,
+     0.0
+    ],
+    "curves_u16_sha256": "33f75bf13fb1f1a996f487ce6075b67c20f4c846567f84d97a7c44e03cf50b54",
+    "preset": 3,
+    "space": "adobergb",
+    "table_u16_sha256": "a09fa3558f7582f07fcd526e206d5964fc6961997291ed14af4311bf1e92924e",
+    "yc": [
+     55.0,
+     173.0,
+     28.0,
+     -31.0,
+     -92.0,
+     123.0,
+     92.0,
+     -71.0,
+     -20.0
+    ]
+   }
+  ],
+  "firmware": {
+   "sha256": "8a928b574623c28624127501526d8496a98a42eac3d843def6d3b5ceb074ff3b",
+   "version": "1.01"
+  },
+  "harness": "tools/q7/emu.py",
+  "scope": "CrossProcessImageCoordinator_CreateImageId, then the colour matrix, gamma and three-dimensional table routines; YC in the model's units (firmware / 8)"
+ }
+}

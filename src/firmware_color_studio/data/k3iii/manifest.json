@@ -110,6 +110,7 @@
   "firmware_rtos_sha256": "342d2f35405e8daf1797dfe431d2e4aa70f4b52a2c242a29df48206672f1dfb4",
   "firmware_version": "2.20",
   "mode_label_sources": {
+    "cross_processing_korean": "Korean menu term for Cross Processing with the preset number",
     "expanded_modes_korean": "Korean transliterations of SATOBI, HARUBENI, KATEN, KYUSHU, FUYUNO and Gold",
     "standard_english": {
       "printed_page": 78,
@@ -125,6 +126,9 @@
   "mode_labels_ko": {
     "bleach-bypass": "블리치 바이패스",
     "bright": "선명하게",
+    "cross-processing-1": "크로스 프로세스 프리셋 1",
+    "cross-processing-2": "크로스 프로세스 프리셋 2",
+    "cross-processing-3": "크로스 프로세스 프리셋 3",
     "flat": "플랫",
     "fuyuno": "후유노",
     "gold": "골드",
@@ -145,5 +149,5 @@
   "profile_copyright": "Derived from PENTAX K-3 Mark III firmware 2.20 colour tables (pentax-k3iii-firmware-analysis)",
   "profile_name_prefix": "K-3 III Firmware",
   "source_repository": "https://github.com/yunhyok/pentax-k3iii-firmware-analysis",
-  "source_revision": "249f00517c473a340b99eab3e63f44dce9e77a83"
+  "source_revision": "87054658c1c0b6fd08be853ded4e189a58df2a6b"
 }

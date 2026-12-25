@@ -16,11 +16,14 @@
   "firmware_sha256": "a33485f351019960192891ef69ddc5d4904ef9e298671d9d9955679e4c901a9a",
   "firmware_version": "1.12",
   "mode_label_sources": {
-    "note": "Custom Image English and Korean names matching K-3 Mark III / PENTAX DSLR menu terminology for the 10 single-curve modes modelled from firmware 1.12 (Cross Processing per-channel RGB curves are excluded)."
+    "note": "Custom Image English and Korean names matching K-3 Mark III / PENTAX DSLR menu terminology for the 10 single-curve modes modelled from firmware 1.12, and the three Cross Processing presets (per-channel RGB curves, enhanced profile only; the random and favorite variants are not modelled)."
   },
   "mode_labels_ko": {
     "bleach-bypass": "블리치 바이패스",
     "bright": "선명하게",
+    "cross-processing-1": "크로스 프로세스 프리셋 1",
+    "cross-processing-2": "크로스 프로세스 프리셋 2",
+    "cross-processing-3": "크로스 프로세스 프리셋 3",
     "landscape": "풍경",
     "monochrome": "모노톤",
     "muted": "은은하게",
@@ -34,5 +37,5 @@
   "profile_copyright": "Derived from PENTAX K-3 II firmware 1.12 colour tables (pentax-k3ii-firmware-analysis)",
   "profile_name_prefix": "K-3 II Firmware",
   "source_repository": "https://github.com/yunhyok/pentax-k3ii-firmware-analysis",
-  "source_revision": "73e46ca4a190bb3ed480633cdde7ad3f9fe648a5"
+  "source_revision": "6af10349183e7639c7ea909afd574a2388aca3d3"
 }

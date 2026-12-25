@@ -5,6 +5,7 @@ Reads the photographs only.  Needs exiftool on PATH for the JPEGs stored inside 
 """
 import hashlib
 import json
+import struct
 import subprocess
 import sys
 import tempfile
@@ -14,7 +15,7 @@ from pathlib import Path
 import numpy as np
 from PySide6.QtGui import QGuiApplication, QImage
 
-from firmware_color_studio import __version__, chart_detect, chart_fit, chart_input, color_model as color, dcp, profiles, raw
+from firmware_color_studio import __version__, chart_detect, chart_fit, chart_input, color_model as color, cross, dcp, profiles, raw
 from firmware_color_studio.raw import load_raw
 
 APP = QGuiApplication.instance() or QGuiApplication([])
@@ -80,7 +81,22 @@ def jpeg_note(path, camera_id):
     note, fields = raw._pentax_note(reader, first, False, model_id)
     info, warnings = raw._capture_info(note, fields, camera_id)
     red, green, _, blue = note.numbers(fields, 0x0201, (3,), (4,))
-    return info, warnings, np.array([red / green, 1.0, blue / green])
+    return info, warnings, np.array([red / green, 1.0, blue / green]), note.blob(fields, 0x0235, (1, 7), (10, 19), optional=True)
+
+
+def cross_processing(params, camera_id):
+    """Maker note 0x0235 of a Cross Processing picture -> its Custom Image, settings and tone table of R, G and B.
+
+    Q7 (CrossProcessImageCoordinator_CreateImageId): Custom Image number, then saturation, hue, key and contrast as
+    menu value + 4, sharpness, a zero and the three tables.  K-3 Mark III (the reader at 0x52f7f9c8): Image Tone code,
+    signed saturation, hue, key and contrast, two more bytes, the three tables, signed highlight and shadow.
+    """
+    if camera_id == "pentax-q7":
+        modes = profiles._pack(camera_id).engine.modes
+        mode = next(name for name, record in modes.items() if record["id"] == params[0] and name not in cross.MODES)
+        return mode, dict(zip(("saturation", "hue", "key", "contrast"), (value - 4 for value in params[1:5]))), list(params[7:10])
+    values = struct.unpack("4b", params[1:5]) + struct.unpack("2b", params[10:12])
+    return raw._IMAGE_TONES[params[0]], dict(zip(("saturation", "hue", "key", "contrast", "highlight", "shadow"), values)), list(params[7:10])
 
 
 def grey_matched(render, target):
@@ -227,7 +243,7 @@ for camera_id, names in DEVELOPED.items():
         path = PHOTOS / name
         if not path.is_file():
             continue
-        info, warnings, balance = jpeg_note(path, camera_id)
+        info, warnings, balance, params = jpeg_note(path, camera_id)
         photo = chart_input.load_chart_jpeg(path)
         try:
             target, located = chart_input.sample_chart(photo.image, chart_detect.detect_chart(photo.image)), "found automatically"
@@ -240,15 +256,33 @@ for camera_id, names in DEVELOPED.items():
                  "white_balance": [round(float(v), 6) for v in balance],
                  "white_balance_differs_from_the_shot": bool(np.abs(balance - shot).max() > 1e-6)}
         rows[name] = entry
+        developed = np.minimum(patches * balance / shot, 1.0)       # the white balance of this development
+        if mode == "cross-processing" and params:
+            pack = profiles._pack(camera_id)
+            base, values, tables = cross_processing(params, camera_id)
+            entry["cross_processing"] = {"custom_image": base, "settings": values, "rgb_tone_tables": tables}
+            based_on, presets, _ = cross._data(pack.directory)
+            for preset_mode, preset in zip(cross.MODES, presets):       # a recipe equal to a preset has a profile
+                if base == based_on and tables == preset["rgb_tables"] and all(
+                        values.get(key, 0) == preset[key] for key in ("saturation", "key", "contrast", "highlight", "shadow")):
+                    mode, info["settings"] = preset_mode, profiles.default_recipe(preset_mode, camera_id)["settings"]
+                    entry["cross_processing"]["equals_preset"] = int(mode[-1])
+            if mode == "cross-processing":                               # any other recipe: the camera model alone
+                model = getattr(cross, camera_id.split("-")[1] + "_camera")(pack.engine, base, tables, info["color_space"], **values)
+                level = developed * 2 ** (baseline + profiles.baseline_exposure_offset(camera_id))
+                result = {**scores(model.render(level), target),
+                          "delta_e76_of_each_patch": np.round(delta_e(model.render(level), target), 2).tolist()}
+                entry["camera_model_from_the_recorded_recipe"] = result
+                print(f"{name} {camera_id:13s} cross processing on {base} with tables {tables}, camera model: mean {result['mean_delta_e76']:5.2f}"
+                      f"  colours {result['colour_patches']:5.2f}  greys {result['grey_patches']:5.2f}  max {result['maximum']:5.2f} ({result['worst_patch']})")
         if mode not in profiles.list_modes(camera_id) or info["settings"] is None:
             entry["profile"] = None
             print(f"{name} {camera_id:13s} {mode}: no profile for this Custom Image")
             continue
-        developed = np.minimum(patches * balance / shot, 1.0)       # the white balance of this development
         recipe = profiles.default_recipe(mode, camera_id)
         factory = dict(recipe["settings"])
         recipe.update(settings=info["settings"], color_space=info["color_space"], toning=info["toning"] or 0)
-        enhanced = bool(recipe["toning"]) or mode == "gold"
+        enhanced = profiles.needs_enhanced(recipe)
         if enhanced:
             from firmware_color_studio.enhanced import build_enhanced, render_enhanced
             rendered = render_enhanced(developed, build_enhanced(recipe), baseline)

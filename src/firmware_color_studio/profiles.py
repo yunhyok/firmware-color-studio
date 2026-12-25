@@ -11,7 +11,7 @@ from typing import Callable
 
 import numpy as np
 
-from . import color_model, dcp, k3ii_engine, q7_engine
+from . import color_model, cross, dcp, k3ii_engine, q7_engine
 from .engine import Engine, PACK_DIRECTORY, SLIDERS
 from .gold import gold_camera
 
@@ -51,12 +51,18 @@ class _CameraPack:
         return self.load_engine()
 
 
+def _with_cross(directory, labels, load_engine, camera, enhanced_modes=()):
+    """A pack with the three Cross Processing presets after its other Custom Images."""
+    return _CameraPack(directory, {**labels, **cross.LABELS}, lambda: cross.add_modes(load_engine(), directory),
+                       {**dict(enhanced_modes), **cross.modes(camera, directory)})
+
+
 _PACKS = {
-    CAMERA_ID: _CameraPack(PACK_DIRECTORY, {**LABELS, "gold": "Gold"}, Engine.load, {"gold": gold_camera}),
-    "pentax-k3ii": _CameraPack(k3ii_engine.PACK_DIRECTORY, {mode: LABELS[mode] for mode in k3ii_engine.MODES},
-                               k3ii_engine.K3IIEngine.load),
-    "pentax-q7": _CameraPack(q7_engine.PACK_DIRECTORY, {mode: LABELS[mode] for mode in q7_engine.MODES},
-                             q7_engine.Q7Engine.load),
+    CAMERA_ID: _with_cross(PACK_DIRECTORY, {**LABELS, "gold": "Gold"}, Engine.load, cross.k3iii_camera, {"gold": gold_camera}),
+    "pentax-k3ii": _with_cross(k3ii_engine.PACK_DIRECTORY, {mode: LABELS[mode] for mode in k3ii_engine.MODES},
+                               k3ii_engine.K3IIEngine.load, cross.k3ii_camera),
+    "pentax-q7": _with_cross(q7_engine.PACK_DIRECTORY, {mode: LABELS[mode] for mode in q7_engine.MODES},
+                             q7_engine.Q7Engine.load, cross.q7_camera),
 }
 
 
@@ -116,6 +122,8 @@ def list_modes(camera_id=CAMERA_ID) -> dict:
             "defaults": engine.factory_settings(mode),
             "controls": {key: engine.modes[mode]["sliders"][key] == "slider" for key in SLIDERS},
             "toning": bool(engine.modes[mode]["toning"]),
+            # A toning colour the Custom Image carries without offering the choice (K-3 II Cross Processing presets).
+            "fixed_toning": 0 if engine.modes[mode]["toning"] else engine.factory_toning(mode),
             "plain_dcp": mode not in pack.enhanced_modes,
         }
         for mode in pack.labels
@@ -216,6 +224,11 @@ def profile_name(recipe: dict) -> str:
     recipe = validate_recipe(recipe)
     pack = _pack(recipe["camera_id"])
     return _profile_name(pack, recipe, pack.engine.settings(recipe["mode"], **recipe["settings"]))
+
+
+def needs_enhanced(recipe: dict) -> bool:
+    """Whether the recipe moves grey (toning, Gold, Cross Processing), which a plain DCP cannot hold."""
+    return bool(recipe.get("toning")) or recipe["mode"] in _pack(recipe["camera_id"]).enhanced_modes
 
 
 def camera_for_recipe(recipe: dict) -> color_model.CameraColour:

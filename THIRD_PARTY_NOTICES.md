@@ -7,7 +7,7 @@ not affiliated with or endorsed by RICOH, PENTAX, or Adobe.
 
 The color engine, DCP builder, color model, published color tables and default
 profiles originate in Yunhyok's [PENTAX K-3 Mark III firmware research](https://github.com/yunhyok/pentax-k3iii-firmware-analysis),
-revision `249f00517c473a340b99eab3e63f44dce9e77a83`, firmware 2.20.
+revision `87054658c1c0b6fd08be853ded4e189a58df2a6b`, firmware 2.20.
 Source hashes and changes are recorded in the camera pack manifest. The
 MIT license on application code does not assert ownership of RICOH's firmware
 or independently relicense manufacturer-derived numerical data. The research
@@ -20,7 +20,7 @@ camera, not a RAW/JPEG fit. Users can import their own K-3 III DNG calibration.
 The PENTAX K-3 II pack's numerical tables (`data/k3ii/k3ii-color-tables.json`) were
 read from firmware 1.12 in Yunhyok's
 [PENTAX K-3 II firmware research](https://github.com/yunhyok/pentax-k3ii-firmware-analysis),
-revision `73e46ca4a190bb3ed480633cdde7ad3f9fe648a5`; the same terms apply, and
+revision `6af10349183e7639c7ea909afd574a2388aca3d3`; the same terms apply, and
 calibration row scales match public CC0 K-3 II DNG sample #1376. The MIT
 application code (`k3ii_engine.py` and `tools/k3ii/check_port.py`) is an independent
 clean-room implementation derived from the MIT modules of this project and the
@@ -29,10 +29,14 @@ published numeric tables.
 The PENTAX Q7 pack's numerical tables (`data/q7/q7-color-tables.json`) were read from
 firmware 1.01 in Yunhyok's
 [PENTAX Q7 firmware research](https://github.com/yunhyok/pentax-q7-firmware-analysis),
-revision `0a69fe6086614c897b9e46f63843977fcd920720`, and for this project; the same
+revision `e46abbf44dccfbd688de7a707867a75ef95f460d`, and for this project; the same
 terms apply. The manifest records the firmware and table hashes. The meaning of the K-3 II
 and Q7 maker note tags that hold a shot's settings follows the tag table of
 [ExifTool](https://exiftool.org/TagNames/Pentax.html) by Phil Harvey; no ExifTool code is included.
+
+The Cross Processing preset records and tone tables (`data/*/cross-processing.json`) were read from
+the same three firmware versions for this project; the research repositories publish their
+addresses, hashes and derived curves. The same terms apply.
 
 ## Built-in looks of other cameras
 

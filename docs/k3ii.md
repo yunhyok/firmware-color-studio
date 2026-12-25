@@ -5,7 +5,7 @@ firmware `1.12`: **Natural**, **Bright**, **Portrait**, **Landscape**,
 **Vibrant**, **Radiant**, **Muted**, **Bleach Bypass**, **Reversal Film**, and
 **Monochrome**. Its numerical data (`data/k3ii/k3ii-color-tables.json`) comes
 from `pentax-k3ii-firmware-analysis` at revision
-`73e46ca4a190bb3ed480633cdde7ad3f9fe648a5`.
+`6af10349183e7639c7ea909afd574a2388aca3d3`.
 
 The exported DCP carries `UniqueCameraModel = "PENTAX K-3 II"`, so Adobe
 Lightroom shows it only when editing a K-3 II RAW file.
@@ -41,8 +41,9 @@ A native K-3 II ColorChecker Classic DNG shot on firmware `1.12` (`20240524-IMGP
 
 ## Current limits
 
-- **Excluded Custom Image**: `Cross Processing` (mode 9) applies separate per-channel
-  RGB gamma curves in firmware and is not included in the single-curve pack.
+- **Cross Processing**: the three presets are offered as DCP + XMP with their per-channel
+  tone tables and toning colours ([cross-processing.md](cross-processing.md)). Random and the
+  favourites are not offered, and no K-3 II Cross Processing photograph was compared.
 - **Monochrome filter effects and sharpness**: Only standard Monochrome (no
   filter) is modelled; sharpness, noise reduction, and lens corrections remain
   outside color profiles.
