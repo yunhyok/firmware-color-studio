@@ -23,7 +23,7 @@ from . import __version__
 from .cli import DEMO_RAW
 from .display import monitor_space, rgb_image
 from .profiles import (CAMERA_ID, build_profile, camera_info, default_recipe, list_cameras, list_modes, load_recipe,
-                       preview_inputs, render_dcp, save_recipe, validate_recipe)
+                       needs_enhanced, preview_inputs, render_dcp, save_recipe, validate_recipe)
 from .raw import load_raw, read_calibration, resize_rgb
 
 
@@ -164,7 +164,7 @@ def checked_output(path, suffix, sources=()):
 
 def render_recipe(rgb, recipe, baseline, enhanced=False, source_id=CAMERA_ID):
     rgb, baseline = preview_inputs(rgb, baseline, recipe["camera_id"], source_id)
-    if enhanced or recipe["mode"] == "gold" or recipe.get("toning"):
+    if enhanced or needs_enhanced(recipe):
         from .enhanced import build_enhanced, render_enhanced
         bundle = build_enhanced(recipe)
         return render_enhanced(rgb, bundle, baseline), bundle.report
@@ -519,7 +519,7 @@ class MainWindow(QMainWindow):
             slider.setEnabled(mode["controls"][name])
             spin.setEnabled(mode["controls"][name])
         self.tone.setEnabled(mode["toning"])
-        self.tone.setCurrentIndex(self.recipe.get("toning", 0))
+        self.tone.setCurrentIndex(self.recipe.get("toning", 0) or mode["fixed_toning"])
         for widget in widgets:
             widget.blockSignals(False)
         self._update_calibration_label()
@@ -528,13 +528,13 @@ class MainWindow(QMainWindow):
         self.calibration_label.setText(self.tr_text("body_calibration" if self.recipe.get("calibration") else "reference_calibration"))
 
     def _sync_format(self):
-        requires_xmp = self.recipe["mode"] == "gold" or bool(self.recipe.get("toning"))
+        requires_xmp = needs_enhanced(self.recipe)
         self.output_format.model().item(0).setEnabled(not requires_xmp)
         if requires_xmp and self.output_format.currentData() == "dcp":
             self.format_forced = True
             self.output_format.setCurrentIndex(1)
         elif not requires_xmp and self.format_forced:
-            # Gold or toning selected XMP; the user's own choice of XMP is kept.
+            # Gold, Cross Processing or toning selected XMP; the user's own choice of XMP is kept.
             self.format_forced = False
             self.output_format.setCurrentIndex(0)
         self.current_label.setText(list_modes(self.recipe["camera_id"])[self.recipe["mode"]]["label"])
@@ -544,7 +544,8 @@ class MainWindow(QMainWindow):
         self.recipe["settings"] = {name: slider.value() for name, (slider, _) in self.controls.items()}
         self.recipe["name"] = self.name_edit.text()
         self.recipe["color_space"] = "adobergb" if self.space.currentIndex() else "srgb"
-        self.recipe["toning"] = max(0, self.tone.currentIndex())
+        # A locked toning menu shows the colour a preset carries; that colour is not the recipe's to set.
+        self.recipe["toning"] = max(0, self.tone.currentIndex()) if self.tone.isEnabled() else 0
         self._sync_format()
         self._request_preview()
         if self.recipe["color_space"] != previous_space:

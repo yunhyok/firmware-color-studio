@@ -15,11 +15,14 @@
   "firmware_sha256": "8a928b574623c28624127501526d8496a98a42eac3d843def6d3b5ceb074ff3b",
   "firmware_version": "1.01",
   "mode_label_sources": {
-    "note": "Custom Image names as in the K-3 Mark III pack; the firmware names them Natural, Vivid, Portrait, Landscape, Miyabi, PopTune, Honoka, BleachBypass, Reversal and Monotone."
+    "note": "Custom Image names as in the K-3 Mark III pack; the firmware names them Natural, Vivid, Portrait, Landscape, Miyabi, PopTune, Honoka, BleachBypass, Reversal and Monotone.  The three Cross Processing presets are Honoka with fixed settings and one tone table per colour channel."
   },
   "mode_labels_ko": {
     "bleach-bypass": "블리치 바이패스",
     "bright": "선명하게",
+    "cross-processing-1": "크로스 프로세스 프리셋 1",
+    "cross-processing-2": "크로스 프로세스 프리셋 2",
+    "cross-processing-3": "크로스 프로세스 프리셋 3",
     "landscape": "풍경",
     "monochrome": "모노톤",
     "muted": "은은하게",
@@ -33,5 +36,5 @@
   "profile_copyright": "Derived from PENTAX Q7 firmware 1.01 colour tables (pentax-q7-firmware-analysis)",
   "profile_name_prefix": "Q7 Firmware",
   "source_repository": "https://github.com/yunhyok/pentax-q7-firmware-analysis",
-  "source_revision": "0a69fe6086614c897b9e46f63843977fcd920720"
+  "source_revision": "e46abbf44dccfbd688de7a707867a75ef95f460d"
 }

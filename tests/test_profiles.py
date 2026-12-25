@@ -15,7 +15,7 @@ from firmware_color_studio.engine import PACK_DIRECTORY, SLIDERS
 @pytest.mark.parametrize("mode", list(profiles.LABELS))
 def test_defaults_match_the_camera_pack_and_can_be_regenerated(mode):
     manifest = json.loads((PACK_DIRECTORY / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["source_revision"] == "249f00517c473a340b99eab3e63f44dce9e77a83"
+    assert manifest["source_revision"] == "87054658c1c0b6fd08be853ded4e189a58df2a6b"
     assert manifest["pack_version"] == profiles.PACK_VERSION
     recipe = profiles.default_recipe(mode)
     packed, report = profiles.build_profile(recipe)
@@ -54,7 +54,7 @@ def test_defaults_match_the_camera_pack_and_can_be_regenerated(mode):
 def test_mode_information_is_detached_and_fixed_controls_use_effective_settings():
     records = profiles.list_modes()
     assert {mode for mode, record in records.items() if record["plain_dcp"]} == set(profiles.LABELS)
-    assert not records["gold"]["plain_dcp"]
+    assert not records["gold"]["plain_dcp"] and not records["cross-processing-1"]["plain_dcp"]
     assert records["bright"]["defaults"]["contrast"] == 1
     assert records["bright"]["label"] == "Bright (선명하게)"
     assert records["natural"]["label"] == "Natural (자연스럽게)"

@@ -1,5 +1,5 @@
 {
- "studio_version": "0.5.1",
+ "studio_version": "0.6.0",
  "delta_e": "CIE 1976, D50, between encoded sRGB patch medians",
  "patch_sampling": "median of 81 samples in the inner 40 % of each patch (chart_input.sample_chart)",
  "pairs": {
@@ -4097,12 +4097,12 @@
     "profile": "DCP + XMP",
     "profile_name": "Q7 Firmware Bleach Bypass (블리치 바이패스) (Green)",
     "changed_from_factory": {},
-    "mean_delta_e76": 1.43,
-    "colour_patches": 1.42,
-    "grey_patches": 1.45,
+    "mean_delta_e76": 1.41,
+    "colour_patches": 1.4,
+    "grey_patches": 1.46,
     "grey_lightness_error": 1.29,
-    "maximum": 2.08,
-    "worst_patch": "cyan"
+    "maximum": 2.07,
+    "worst_patch": "yellow"
    },
    "IMGP1150.JPG": {
     "sha256": "4b20ed28403007f29ffd495975b195746855e3d1b3b4407b05e700b94e770113",
@@ -4205,7 +4205,30 @@
      1.949219
     ],
     "white_balance_differs_from_the_shot": false,
-    "profile": null
+    "cross_processing": {
+     "custom_image": "muted",
+     "settings": {
+      "saturation": 4,
+      "hue": 4,
+      "key": 0,
+      "contrast": -4
+     },
+     "rgb_tone_tables": [
+      0,
+      1,
+      2
+     ],
+     "equals_preset": 1
+    },
+    "profile": "DCP + XMP",
+    "profile_name": "Q7 Firmware Cross Processing Preset 1 (크로스 프로세스 프리셋 1)",
+    "changed_from_factory": {},
+    "mean_delta_e76": 1.37,
+    "colour_patches": 1.38,
+    "grey_patches": 1.34,
+    "grey_lightness_error": 0.55,
+    "maximum": 3.56,
+    "worst_patch": "moderate red"
    }
   },
   "pentax-k3iii": {
@@ -4691,6 +4714,56 @@
      1.855469
     ],
     "white_balance_differs_from_the_shot": false,
+    "cross_processing": {
+     "custom_image": "vibrant",
+     "settings": {
+      "saturation": 0,
+      "hue": 0,
+      "key": 0,
+      "contrast": 0,
+      "highlight": 0,
+      "shadow": 0
+     },
+     "rgb_tone_tables": [
+      1,
+      0,
+      2
+     ]
+    },
+    "camera_model_from_the_recorded_recipe": {
+     "mean_delta_e76": 3.56,
+     "colour_patches": 4.43,
+     "grey_patches": 0.93,
+     "grey_lightness_error": 0.27,
+     "maximum": 23.55,
+     "worst_patch": "yellow",
+     "delta_e76_of_each_patch": [
+      0.53,
+      1.21,
+      0.38,
+      0.92,
+      0.12,
+      1.69,
+      17.1,
+      1.22,
+      3.8,
+      0.81,
+      1.05,
+      16.35,
+      0.67,
+      2.03,
+      1.39,
+      23.55,
+      3.82,
+      3.13,
+      0.94,
+      0.73,
+      0.81,
+      0.79,
+      0.92,
+      1.38
+     ]
+    },
     "profile": null
    }
   }

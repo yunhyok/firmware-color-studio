@@ -10,7 +10,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from firmware_color_studio import app, cli, dcp, enhanced, k3ii_engine, profiles, raw
+from firmware_color_studio import app, cli, cross, dcp, enhanced, k3ii_engine, profiles, raw
 import test_raw
 
 K3II = "pentax-k3ii"
@@ -23,7 +23,7 @@ def test_k3ii_manifest_and_source_hashes():
     assert manifest["camera_model"] == "PENTAX K-3 II"
     assert manifest["firmware_version"] == "1.12"
     assert manifest["pack_version"] == "1.12-1"
-    assert manifest["source_revision"] == "73e46ca4a190bb3ed480633cdde7ad3f9fe648a5"
+    assert manifest["source_revision"] == "6af10349183e7639c7ea909afd574a2388aca3d3"
     record = manifest["files"]["k3ii-color-tables.json"]
     raw_bytes = k3ii_engine.TABLES.read_bytes()
     assert record["bytes"] == len(raw_bytes)
@@ -60,7 +60,7 @@ def test_k3ii_engine_register_model_and_adobe_curve_behavior():
 
 
 def test_k3ii_profiles_dcp_enhanced_and_verify():
-    assert set(profiles.list_modes(K3II)) == set(MODES)
+    assert set(profiles.list_modes(K3II)) == {*MODES, *cross.MODES}
     with pytest.raises(ValueError, match="unsupported Custom Image"):
         profiles.default_recipe("satobi", K3II)
     with pytest.raises(ValueError, match="unsupported Custom Image"):
@@ -86,9 +86,9 @@ def test_k3ii_profiles_dcp_enhanced_and_verify():
     assert baseline == pytest.approx(-0.3)
 
     report = cli.verify()
-    assert set(report["cameras"][K3II]) == set(MODES)
+    assert set(report["cameras"][K3II]) == {*MODES, *cross.MODES}
     assert all(record["render_ok"] for record in report["cameras"][K3II].values())
-    assert len({record["sha256"] for record in report["cameras"][K3II].values()}) == len(MODES)
+    assert len({record["sha256"] for record in report["cameras"][K3II].values()}) == len(MODES) + len(cross.MODES)
 
 
 def _k3ii_note(override=None):
@@ -167,12 +167,12 @@ def test_k3ii_cli_and_gui_camera_switch(tmp_path, monkeypatch):
     assert b"PENTAX K-3 II\x00" in out.read_bytes()
 
     if app.QApplication.instance() is None:
-        monkeypatch.setattr(app, "QSettings", lambda *args: SimpleNamespace(value=lambda *a: None, setValue=lambda *a: None))
+        monkeypatch.setattr(app, "QSettings", lambda *args: SimpleNamespace(value=lambda key, default=None: default, setValue=lambda *a: None))
         _qt = app.QApplication([])
     window = app.MainWindow()
     window.camera.setCurrentIndex(window.camera.findData(K3II))
     assert window.recipe["camera_id"] == K3II
-    assert [window.mode_list.item(i).data(0x0100) for i in range(window.mode_list.count())] == list(MODES)
+    assert [window.mode_list.item(i).data(0x0100) for i in range(window.mode_list.count())] == [*MODES, *cross.MODES]
     assert not window.controls["highlight"][0].isHidden()
     assert not window.controls["shadow"][0].isHidden()
     window.close()

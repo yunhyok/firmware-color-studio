@@ -122,7 +122,8 @@ def test_tetrahedral_interpolates_selected_vertices(order):
     np.testing.assert_array_equal(enhanced._tetrahedral(np.ones(3), table), table[-1, -1, -1] / 65535)
 
 
-@pytest.mark.parametrize(("mode", "toning"), [("natural", 0), ("muted", 7), ("bleach-bypass", 1), ("harubeni", 4), ("gold", 0)])
+@pytest.mark.parametrize(("mode", "toning"), [("natural", 0), ("muted", 7), ("bleach-bypass", 1), ("harubeni", 4), ("gold", 0),
+                                              ("cross-processing-1", 0), ("cross-processing-3", 0)])
 @pytest.mark.parametrize("space", ["srgb", "adobergb"])
 def test_enhanced_rgb_matches_firmware_formula_over_the_full_sensor_cube(mode, toning, space):
     recipe = profiles.default_recipe(mode)
@@ -146,6 +147,8 @@ def test_enhanced_rgb_matches_firmware_formula_over_the_full_sensor_cube(mode, t
     elif mode == "gold":
         assert np.ptp(neutral) > 0.08
         assert bundle.report["camera_notes"]["exposure_gain"] == 8192
+    elif mode.startswith("cross-processing"):
+        assert np.ptp(neutral) > 0.02
     elif not toning:
         assert np.ptp(neutral) < 1e-3
 

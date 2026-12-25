@@ -123,6 +123,12 @@ The v0.1.0 direct model forced the zero-input gamma to zero, invalidating its re
 
 The nominal Gold model rejects unknown runtime overrides. Its fixed state and unresolved branches are documented in [gold.md](gold.md). Full camera JPEG equivalence and every one of the `9^6` control combinations remain unverified.
 
+## Cross Processing presets (v0.6.0)
+
+The three Cross Processing presets of each camera are compared with the cameras' own code in an emulator: all 18 cases (three cameras, three presets, sRGB and Adobe RGB) are identical in the preset record, tone tables, colour matrix, YC conversion, toning offset and final curves. Two camera JPEGs were available. The Q7 one records a recipe equal to preset 1, and that preset's DCP + XMP differs from it by a mean ΔE76 of 1.37 (greys 1.34, largest 3.56). The K-3 Mark III one (firmware 2.12) records Vibrant with the tables in another order, which is not a preset; the camera model built from that recipe differs by 3.56 (greys 0.93), with yellow, orange and orange yellow at 16 to 24 and every other patch within 3.82. No K-3 II Cross Processing photograph was available, and none of these profiles was rendered in Lightroom. [Analysis, addresses and limits](cross-processing.md) · [firmware record](cross-processing-verification.json) · [chart record](chart-session-validation.json)
+
+The K-3 Mark III ColorChecker DNG and its in-camera developments used in this document were made with firmware 2.12, while the tables are those of firmware 2.20.
+
 ## Three-camera ColorChecker Classic validation in Lightroom Classic 16.0.1 (v0.5.1)
 
 In v0.5.1, one native ColorChecker Classic DNG from each supported camera (`20261121-IMGP9361.DNG` for K-3 Mark III on firmware `2.12`, `20240524-IMGP5342.DNG` for K-3 II on firmware `1.12`, and `20261122-IMGP1138.DNG` for Q7 on firmware `1.01`) was compared against the JPEG stored inside each DNG (`SubIFD1:PreviewImage`) both offline (direct firmware model and Studio's DCP renderer) and through **Adobe Photoshop Lightroom Classic 16.0.1** (`ProcessVersion = "15.4"`, `WhiteBalance = "As Shot"`, `Exposure2012 = "0.00"`, tone/detail sliders zeroed, 16-bit uncompressed sRGB TIFF at full resolution). [Machine-readable evidence](lightroom-chart-validation.json)

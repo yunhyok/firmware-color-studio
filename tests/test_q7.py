@@ -13,7 +13,7 @@ import numpy as np
 import pytest
 from PySide6.QtWidgets import QApplication
 
-from firmware_color_studio import app, cli, dcp, profiles
+from firmware_color_studio import app, cli, color_model, cross, dcp, profiles
 from firmware_color_studio.engine import Engine, SLIDERS
 from firmware_color_studio.q7_engine import MODES, PACK_DIRECTORY, Q7Engine
 from firmware_color_studio.raw import RawImage
@@ -30,11 +30,11 @@ def engine():
 def test_pack_file_matches_its_manifest():
     manifest = json.loads((PACK_DIRECTORY / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["camera_id"] == Q7 and manifest["camera_model"] == "PENTAX Q7"
-    assert manifest["source_revision"] == "0a69fe6086614c897b9e46f63843977fcd920720"
+    assert manifest["source_revision"] == "e46abbf44dccfbd688de7a707867a75ef95f460d"
     for name, record in manifest["files"].items():
         data = (PACK_DIRECTORY / name).read_bytes()
         assert (len(data), hashlib.sha256(data).hexdigest()) == (record["bytes"], record["sha256"])
-    assert set(manifest["mode_labels_ko"]) == set(MODES)
+    assert set(manifest["mode_labels_ko"]) == {*MODES, *cross.MODES}
 
 
 def test_factory_settings_come_from_the_custom_image_records(engine):
@@ -183,7 +183,7 @@ def test_recipes_are_checked_against_the_q7_pack():
         "pentax-k3ii": "PENTAX K-3 II",
         Q7: "PENTAX Q7",
     }
-    assert set(profiles.list_modes(Q7)) == set(MODES)
+    assert set(profiles.list_modes(Q7)) == {*MODES, *cross.MODES}
     with pytest.raises(ValueError):
         profiles.default_recipe("satobi", Q7)                 # a K-3 Mark III Custom Image
     with pytest.raises(ValueError):
@@ -220,9 +220,9 @@ def test_preview_inputs_between_cameras():
 
 def test_verify_covers_the_q7_pack():
     report = cli.verify()
-    assert set(report["cameras"][Q7]) == set(MODES)
+    assert set(report["cameras"][Q7]) == {*MODES, *cross.MODES}
     assert all(record["render_ok"] for record in report["cameras"][Q7].values())
-    assert len({record["sha256"] for record in report["cameras"][Q7].values()}) == len(MODES)
+    assert len({record["sha256"] for record in report["cameras"][Q7].values()}) == len(MODES) + len(cross.MODES)
 
 
 def test_cli_writes_a_q7_recipe_and_exports_it(monkeypatch, tmp_path):
@@ -244,8 +244,8 @@ def test_window_switches_camera(monkeypatch):
         modes = lambda: [window.mode_list.item(i).data(0x0100) for i in range(window.mode_list.count())]
         assert window.recipe["camera_id"] == profiles.CAMERA_ID and "gold" in modes()
         window.camera.setCurrentIndex(window.camera.findData(Q7))
-        assert window.recipe["camera_id"] == Q7 and modes() == list(MODES)
-        assert window.reference.count() == len(MODES) and "Q7" in window.file_label.text()
+        assert window.recipe["camera_id"] == Q7 and modes() == [*MODES, *cross.MODES]
+        assert window.reference.count() == len(MODES) + len(cross.MODES) and "Q7" in window.file_label.text()
         assert window.controls["highlight"][0].isHidden() and not window.controls["contrast"][0].isHidden()
         window._set_recipe(profiles.default_recipe("bleach-bypass", Q7))
         assert window.tone.isEnabled() and not window.controls["hue"][0].isEnabled()
@@ -266,3 +266,18 @@ def test_window_switches_camera(monkeypatch):
         assert app.MainWindow().recipe["camera_id"] == Q7      # the camera chosen in the menu is remembered
     finally:
         window.close()
+
+
+@pytest.mark.parametrize(("mode", "toning"), [("vibrant", 0), ("muted", 7), ("cross-processing-2", 0)])
+def test_enhanced_bundle_follows_the_table_over_the_whole_camera_cube(mode, toning):
+    # The base profile carries camera RGB. With the colour matrix there, Adobe's clip of the
+    # matrix output cut vivid colours that the Q7 keeps (mean error 4 to 14 instead of 0.3).
+    from firmware_color_studio.enhanced import build_enhanced, render_enhanced
+    recipe = {**profiles.default_recipe(mode, Q7), "toning": toning}
+    bundle = build_enhanced(recipe)
+    assert bundle.report["base_transform"].startswith("camera RGB")
+    assert np.allclose(dcp.read_dcp(bundle.dcp)["ForwardMatrix1"], color_model.PROPHOTO_TO_PCS, atol=1e-6)
+    axis = np.linspace(0, 1, 17)
+    rgb = np.stack(np.meshgrid(axis, axis, axis, indexing="ij"), -1).reshape(-1, 3)
+    error = np.abs(render_enhanced(rgb, bundle, -0.5) - profiles.camera_for_recipe(recipe).render(rgb)) * 255
+    assert error.mean() < 0.5 and np.percentile(error, 99) < 5 and error.max() < 20
